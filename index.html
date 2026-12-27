@@ -531,12 +531,68 @@ summary{cursor:pointer;font-weight:700}
 }
 
 
+/* Tài khoản */
+.wait-login{margin:15vh auto;justify-content:center;color:var(--muted)}
+.sign-in,.sign-up{white-space:nowrap}
+.account .sign-in{gap:6px;padding:9px 6px;border-radius:11px}
+.account .sign-in:hover{background:var(--mint)}
+.auth-tabs{width:100%;margin:17px 0 0}
+.auth-tabs button{flex:1}
+.account-form .field{margin-top:14px}
+.account-form .note{margin-top:13px;font-size:.9rem;color:var(--muted)}
+.account-form input{width:100%;min-width:0;border-radius:12px;padding:12px 14px;border:1.5px solid var(--line);color:var(--ink);background:var(--panel);font-size:1rem}
+.account-form .pass-box input{padding-right:50px}
+.account-form input:focus{outline:2px solid var(--fg);outline-offset:1px}
+.account-form [aria-invalid=true]{border-color:var(--danger);outline-color:var(--danger)}
+.pass-box{position:relative}
+.pass-box .icon-btn{position:absolute;top:50%;transform:translateY(-50%);right:5px;margin:0}
+#authWarning{margin:12px 0;font-size:.9rem;line-height:1.4;min-height:0}
+#authWarning:empty{margin:0}
+#authSubmit{margin-top:8px}
+#authWarning:empty+#authSubmit{margin-top:20px}
+.guest-link{margin-top:11px;color:var(--muted)}
+.login-user{padding:15px;background:var(--mint);border-radius:14px;margin-top:18px}
+.login-user .avatar{background:var(--panel)}
+@media(max-width:970px){
+ .account{gap:8px}
+ .account .sign-in .ico{display:none}
+ .account .sign-up{padding-inline:12px}
+ nav{gap:16px}
+}
+@media(max-width:805px){
+ .account .sign-up{display:none}
+ .account .sign-in{color:white;background:var(--teal);font-size:.87rem;padding:10px 12px;min-height:39px}
+ .account .sign-in:hover{background:var(--teal)}
+}
+@media(max-width:450px){
+ #top{gap:5px}
+ .account{gap:4px}
+ .account .icon-btn{width:35px}
+ .account .sign-in{font-size:.845rem;padding-inline:10px}
+ .account-form input{padding-block:10px}
+ .account-form .field{margin-top:11px}
+ .auth-tabs button{padding-inline:8px}
+ .account-form .note{font-size:.87rem}
+}
+@media(max-width:380px){
+ .account .sign-in{padding-inline:9px}
+ .account{gap:1px}
+ #top .logo{font-size:1.065rem;gap:5px}
+}
+@media(max-width:335px){
+ #top{gap:2px}
+ #top .logo svg{width:27px}
+ #top .logo{font-size:.97rem}
+ .account .sign-in{font-size:.795rem;padding:9px 7px}
+}
+
+
 </style>
 </head>
 <body>
 <a href="#main" class="skip">Đến nội dung chính</a>
 <header><div id="top" class="wrap"></div></header>
-<main class="wrap" id="main" tabindex="-1"></main>
+<main class="wrap" id="main" tabindex="-1"><div class="cluster wait-login" role="status">Đang mở đề ôn tập…</div></main>
 <dialog id="modal" aria-labelledby="modal-title"></dialog>
 <div id="notice" role="status" aria-live="polite"></div>
 <noscript>Vui lòng bật JavaScript để làm bài.</noscript>
@@ -777,6 +833,17 @@ function grade(subject, ans) {
 function cleanName(txt) {
   return String(txt || '').normalize('NFC').replace(/[^\p{L}\p{M}\p{N} _.-]/gu,'').trim().replace(/ +/g,' ').slice(0,24).trim();
 }
+// Tên tài khoản và tên trên bảng chung là một. Cùng quy tắc trên trình duyệt và máy chủ.
+function accountName(value) {
+  if(typeof value!=='string')return null;
+  const name=value.normalize('NFKC').replace(/\s+/gu,' ').trim();
+  if(!/^[\p{L}\p{N} _.-]{1,24}$/u.test(name)||!/[\p{L}\p{N}]/u.test(name))return null;
+  const key=name.toLocaleLowerCase('vi').normalize('NFC');
+  if(key==='khách'||key==='khach')return null;
+  return {name,key};
+}
+const nameHint='Dùng tối đa 24 ký tự gồm chữ, số, khoảng trắng, dấu chấm, gạch ngang hoặc gạch dưới. Tên Khách dành cho người chưa đăng nhập.';
+
 
 
 // Mọi nút trong ghi nhận và chấm bài đều tra theo số câu, ký hiệu gốc.
@@ -866,6 +933,7 @@ function confirmBox(title,body,ok,run,cancel='Hủy',alt=null) {
   $('#cancel').onclick=()=>{modal.close();if(alt)alt()};
 }
 const prefs = {shuffle:true, options:false, theme:'day',name:'',...get('prefs',{})};
+delete prefs.name;
 put('prefs',prefs);
 document.documentElement.dataset.theme=prefs.theme;
 let screen='home', sub=get('last','su'), scope=API?'class':'local', attempt, lastResult, onlyMissed=false, boardReq=0;
@@ -885,28 +953,8 @@ function navbar() {
   </nav>
   <div class="cluster account">
     <button class="icon-btn" data-act="theme" aria-label="Bật giao diện ${night?'sáng':'tối'}">${i(night?'sun':'moon',21)}</button>
-    <button class="profile" data-act="profile" aria-label="Đổi biệt danh">${avatar(prefs.name)}<span class="label">${txt(prefs.name||'Biệt danh')}</span>${i('edit',15)}</button>
+    ${accountButtons()}
   </div>`;
-}
-function askName(s=null) {
-  popup(s?(s==='gop'?'Làm đề gộp Sử & Địa':'Làm bài '+label(s)):'Biệt danh của bạn',`<form id="nameform">
-    <p>Dùng biệt danh riêng để tránh trùng điểm với bạn khác. Sau khi nộp bài, bạn có thể chọn đăng điểm lên Top 10 chung.</p>
-    <label class="field" for="nickname">Biệt danh</label>
-    <input type="text" id="nickname" autocomplete="nickname" placeholder="Ví dụ: Nắng" value="${txt(prefs.name)}" maxlength="24" autofocus>
-    <div class="warn" id="nameError" role="alert"></div>
-    <div class="actions"><button type="button" id="guest" class="btn">${s?'Làm khách':'Dùng tên Khách'}</button><button class="btn solid" type="submit">${s?'Bắt đầu':'Lưu'}</button></div>
-    </form>`);
-  function accept(n) {
-    prefs.name=n;put('prefs',prefs);modal.close();
-    if(s)newAttempt(s);else {navbar();if($('#board'))paintBoard()}
-  }
-  $('#guest').onclick=()=>accept('Khách');
-  $('#nameform').onsubmit=e=>{
-    e.preventDefault();
-    const name=cleanName($('#nickname').value);
-    if(!name){$('#nameError').textContent='Hãy nhập chữ hoặc số để đặt biệt danh.';return}
-    accept(name);
-  };
 }
 const toggle=(k,caption)=>`<button role="switch" class="switch" aria-checked="${!!prefs[k]}" data-act="switch" data-id="${k}">${caption}<span class="track"></span></button>`;
 function card(s) {
@@ -944,6 +992,153 @@ function home(onlyBoard=false) {
     <section class="panel board ${onlyBoard?'solo':''}" id="board" aria-label="Bảng xếp hạng"></section>
     <div class="cluster note home-note">${i('info',16)}${volatile?'Trình duyệt đang chặn lưu dữ liệu. Điểm chỉ có trong phiên này.':'Mỗi đề chấm theo thang 10. Trong đề gộp, mỗi môn chiếm 5 điểm.'}</div>`;
   paintBoard();startPage();
+}
+
+
+// Tài khoản của trang ôn tập. Chỉ giữ mã phiên ngắn hạn trong thẻ hiện tại.
+let member=null;
+const sessionKey=NS+'login';
+const passwordEyes={
+  view:'M2 12C7 2 17 2 22 12C17 22 7 22 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  hide:'M3 3 21 21M9 5c5-2 10 2 13 7a18 18 0 0 1-3 4M15 19c-5 2-10-2-13-7a18 18 0 0 1 3-4M10 10a3 3 0 0 0 4 4'
+};
+const eyeIcon=on=>svg(`<path d="${on?passwordEyes.hide:passwordEyes.view}"/>`,19);
+const ownerKey=()=>member?member.key:'';
+const draftSlot=s=>'draft.'+s+(member?'.user.'+member.key:'');
+const profileName=()=>member?.name||'Khách';
+function accountButtons(){
+  if(!API)return '';
+  if(member)return `<button class="profile signed" data-act="profile" aria-label="Tài khoản ${txt(member.name)}">
+    ${avatar(member.name)}<span class="label">${txt(member.name)}</span>${svg('<path d="m6 9 6 6 6-6"/>',15)}</button>`;
+  return `<button class="link sign-in" data-act="profile">${i('user',17)}Đăng nhập</button>
+    <button class="btn sm solid sign-up" data-act="join">Đăng ký</button>`;
+}
+function setMember(data){
+  member=data?{name:data.name,key:accountName(data.name).key,ticket:data.ticket}:null;
+  try{
+    if(member)sessionStorage.setItem(sessionKey,member.ticket);
+    else sessionStorage.removeItem(sessionKey);
+  }catch{}
+}
+async function authCall(op,body){
+  if(!API)throw Error('Cần mở trang trực tuyến để dùng tài khoản.');
+  if(location.protocol==='file:')throw Error('Hãy mở link web để đăng nhập hoặc đăng ký.');
+  const ctrl=new AbortController(),delay=setTimeout(()=>ctrl.abort(),12000);
+  try{
+    const response=await fetch(API+'/account/'+op,{method:'POST',credentials:'omit',mode:'cors',
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),cache:'no-store',signal:ctrl.signal});
+    const data=await response.json();
+    if(!response.ok)throw Object.assign(Error(data.error||'Chưa kết nối được tài khoản.'),{status:response.status});
+    if(op!=='logout'&&(!accountName(data.name)||(op!=='me'&&(!data.ticket||!/^[0-9a-f]{64}$/.test(data.ticket)))))throw Error();
+    return data;
+  }catch(e){
+    if(e.status)throw e;
+    throw Error('Chưa kết nối được. Hãy kiểm tra mạng và thử lại.');
+  }finally{clearTimeout(delay)}
+}
+async function restoreAccount(){
+  let ticket;
+  try{ticket=sessionStorage.getItem(sessionKey)}catch{}
+  if(!ticket||!API)return;
+  try{
+    const data=await authCall('me',{ticket});
+    setMember({...data,ticket});
+  }catch(e){
+    if(e.status===401){setMember(null);toast('Phiên đã hết hạn. Bạn có thể đăng nhập lại.')}
+    else toast('Chưa kết nối được tài khoản. Bạn có thể làm bài với tư cách khách.');
+  }
+}
+function passwordField(id,caption,mode){
+  return `<label class="field" for="${id}">${caption}</label>
+  <div class="pass-box"><input required type="password" id="${id}" name="${id}" autocomplete="${mode==='join'?'new':'current'}-password"
+    minlength="8" maxlength="128" placeholder="${id==='confirmPass'?'Nhập lại mật khẩu':mode==='join'?'Ít nhất 8 ký tự':'Nhập mật khẩu'}">
+    <button class="icon-btn" type="button" data-eye="${id}" aria-label="Hiện ${caption.toLowerCase()}" aria-pressed="false">${eyeIcon(false)}</button>
+  </div>`;
+}
+function dialogAuth(mode='login',next=null,start='',message=''){
+  if(member){showProfile();return}
+  const join=mode==='join',title=join?'Tạo tài khoản':'Đăng nhập';
+  const hint=next==='post'?'Đăng nhập để đăng điểm vừa làm lên bảng chung.':
+    modes.includes(next)?'Bạn có thể đăng nhập để xếp hạng hoặc làm khách để tự ôn.':'Đăng nhập để đăng điểm lên Top 10 chung.';
+  popup(title,`<form id="authForm" method="post" class="account-form" novalidate>
+    <div class="tabs auth-tabs" role="group" aria-label="Tài khoản">
+      <button type="button" data-tab="login" aria-pressed="${!join}">Đăng nhập</button>
+      <button type="button" data-tab="join" aria-pressed="${join}">Đăng ký</button>
+    </div>
+    <p class="note">${join?'Tên đăng nhập sẽ hiện trên Top 10 nếu bạn đăng điểm. Hãy chọn biệt danh riêng, tránh dùng thông tin cá nhân.':hint}</p>
+    <label class="field" for="loginName">Tên đăng nhập</label>
+    <input id="loginName" name="username" type="text" required spellcheck="false" autocomplete="username" autocapitalize="none" autocorrect="off" maxlength="64" placeholder="${join?'Chọn tên chưa có người dùng':'Nhập tên của bạn'}" value="${txt(start)}">
+    ${passwordField('loginPass','Mật khẩu',mode)}
+    ${join?passwordField('confirmPass','Xác nhận mật khẩu',mode):''}
+    <div class="warn" id="authWarning" role="alert">${txt(message)}</div>
+    <button id="authSubmit" type="submit" class="btn solid full">${join?'Tạo tài khoản':'Đăng nhập'}</button>
+    ${modes.includes(next)?`<button type="button" class="link full guest-link" id="asGuest">Làm khách</button>`:''}
+  </form>`);
+  const form=$('#authForm'),username=$('#loginName'),pwd=$('#loginPass'),warn=$('#authWarning');
+  const busy=value=>{
+    form.setAttribute('aria-busy',String(value));
+    form.querySelectorAll('input,button').forEach(el=>el.disabled=value);
+    $('#authSubmit',form).textContent=value?'Đang xử lý…':title;
+    const close=$('[data-act=close]',modal);if(close)close.disabled=value;
+  };
+  form.querySelectorAll('[data-tab]').forEach(btn=>btn.onclick=()=>{
+    if(btn.dataset.tab!==mode)dialogAuth(btn.dataset.tab,next,username.value);
+  });
+  form.querySelectorAll('[data-eye]').forEach(btn=>btn.onclick=()=>{
+    const el=$('#'+btn.dataset.eye),on=el.type==='password';
+    el.type=on?'text':'password';
+    btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',(on?'Ẩn ':'Hiện ')+(el.id==='confirmPass'?'xác nhận ':'')+'mật khẩu');
+    btn.innerHTML=eyeIcon(on);
+  });
+  if($('#asGuest'))$('#asGuest').onclick=()=>{
+    modal.close();prefs.guest=true;put('prefs',prefs);newAttempt(next);
+  };
+  const issue=(input,text)=>{
+    warn.textContent=text;input.setAttribute('aria-invalid','true');
+    input.focus();input.select();
+  };
+  form.oninput=e=>{warn.textContent='';e.target.removeAttribute('aria-invalid')};
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(form.getAttribute('aria-busy')==='true')return;
+    const parsed=accountName(username.value);
+    if(!parsed)return issue(username,username.value.trim()?nameHint:'Hãy nhập tên đăng nhập.');
+    if(pwd.value.length<8||!pwd.value.trim())return issue(pwd,'Mật khẩu phải có ít nhất 8 ký tự.');
+    if(join&&pwd.value!==$('#confirmPass').value)return issue($('#confirmPass'),'Hai mật khẩu chưa khớp.');
+    username.value=parsed.name;
+    warn.textContent='';busy(true);
+    try{
+      const data=await authCall(mode,{name:parsed.name,password:pwd.value});
+      setMember(data);
+    }catch(error){
+      busy(false);issue(error.status===401?pwd:username,error.message);return;
+    }
+    busy(false);form.reset();modal.close();
+    toast(join?'Đã tạo tài khoản '+member.name+'.':'Đã đăng nhập · '+member.name);
+    if(modes.includes(next)){begin(next);return}
+    if(next==='post'&&lastResult&&screen==='result'){
+      navbar();sendResult();return;
+    }
+    if(screen==='result')navbar();else home(screen==='board');
+  };
+}
+modal.addEventListener('cancel',e=>{if($('#authForm[aria-busy=true]',modal))e.preventDefault()});
+modal.addEventListener('close',()=>{
+  if(!modal.open)modal.replaceChildren();
+});
+function showProfile(){
+  if(!member){dialogAuth();return}
+  popup('Tài khoản của bạn',`<div class="login-user cluster">${avatar(member.name)}<b>${txt(member.name)}</b></div>
+    <p>Tên này thuộc tài khoản của bạn trên cả ba bảng xếp hạng. Mỗi đề giữ kết quả tốt nhất.</p>
+    <div class="actions"><button class="btn" id="logOut">Đăng xuất</button>
+    <button class="btn solid" id="toBoard">${i('trophy',18)} Top 10</button></div>`);
+  $('#toBoard').onclick=()=>{modal.close();scope='class';home(true)};
+  $('#logOut').onclick=async()=>{
+    const ticket=member.ticket;
+    modal.close();setMember(null);lastResult=null;home();
+    try{await authCall('logout',{ticket});toast('Đã đăng xuất.')}
+    catch{toast('Đã đăng xuất trên máy. Chưa thể đóng phiên trên máy chủ.')}
+  };
 }
 
 
@@ -1082,18 +1277,19 @@ function validPage(a,s){
     a.list.flatMap(ids).sort().join(',')===Object.keys(keyMap(s)).sort().join(',');
 }
 function loadAttempt(s){
-  const a=get('draft.'+s);
+  const a=get(draftSlot(s));
   if(!a||a.s!==s)return null;
   if(s==='gop')return ['su','dia'].includes(a.current)&&['su','dia'].every(k=>validPage(a.sections?.[k],k))?a:null;
   return validPage(a,s)?a:null;
 }
 const elapsed=a=>Math.max(0,Math.floor((Date.now()-a.start)/1000));
-function saveDraft(){if(screen==='quiz'&&attempt)put('draft.'+attempt.s,attempt)}
+function saveDraft(){if(screen==='quiz'&&attempt)put(draftSlot(attempt.s),attempt)}
 function begin(s,force=false) {
   if(!modes.includes(s))return;
   const old=loadAttempt(s);
   if(old&&!force){
     attempt=old;
+    if(member){attempt.owner=member.key;attempt.name=member.name}
     const changed=syncAttempt(old,prefs);
     rememberLayout(old);
     showPage(true);
@@ -1101,10 +1297,10 @@ function begin(s,force=false) {
     return;
   }
   if(old&&force){
-    confirmBox('Làm đề mới?','Bài '+label(s)+' đang làm sẽ bị xóa. Điểm những lần đã nộp vẫn được giữ.','Làm đề mới',()=>{put('draft.'+s,null);begin(s)});
+    confirmBox('Làm đề mới?','Bài '+label(s)+' đang làm sẽ bị xóa. Điểm những lần đã nộp vẫn được giữ.','Làm đề mới',()=>{put(draftSlot(s),null);begin(s)});
     return;
   }
-  if(prefs.name)newAttempt(s);else askName(s);
+  if(member||!API||prefs.guest)newAttempt(s);else dialogAuth('login',s);
 }
 function createAttempt(s,p,previous={}) {
   const common={name:cleanName(p.name)||'Khách',start:Date.now()};
@@ -1114,7 +1310,8 @@ function createAttempt(s,p,previous={}) {
   return {...common,...section(s)};
 }
 function newAttempt(s) {
-  attempt=createAttempt(s,prefs,get('order.'+s,{}));
+  attempt=createAttempt(s,{...prefs,name:profileName()},get('order.'+s,{}));
+  attempt.owner=ownerKey();
   rememberLayout(attempt);
   showPage();
 }
@@ -1136,14 +1333,14 @@ function boardContent(rows,s) {
   if(!rows.length) return `<div class="empty">${podium}<div><b>Chưa có điểm · ${label(s)}</b>
     <p class="note">${scope==='local'?'Hoàn thành một bài để ghi tên vào Top 10.':'Nộp bài rồi chọn “Đăng điểm lên Top 10 chung” để cả lớp thấy điểm của bạn.'}</p></div></div>`;
   return `<div class="table-box"><table class="rank ${s}">
-    <thead><tr><th>Hạng</th><th>Biệt danh</th><th class="wide">Số ý đúng</th><th>Thời gian</th><th>Điểm</th></tr></thead>
-    <tbody>${rows.slice(0,10).map((r,k)=>`<tr class="${nameKey(prefs.name)===nameKey(r.name)?'me':''}">
+    <thead><tr><th>Hạng</th><th>${scope==='class'?'Tài khoản':'Tên'}</th><th class="wide">Số ý đúng</th><th>Thời gian</th><th>Điểm</th></tr></thead>
+    <tbody>${rows.slice(0,10).map((r,k)=>`<tr class="${member&&member.key===nameKey(r.name)?'me':''}">
       <td><span class="place p${k+1}">${k+1}</span></td>
       <td><div class="cluster name">${avatar(cleanName(r.name))}${txt(cleanName(r.name))}</div></td>
       <td class="wide">${Number(r.correct)}/${Object.keys(keyMap(s)).length}</td>
       <td>${clock(Number(r.sec))}</td><td>${scoreStr(r.score)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="row foot-row"><p class="note">Mỗi biệt danh lấy điểm cao nhất. Nếu bằng điểm, ai làm nhanh hơn sẽ xếp trên.</p>
+    <div class="row foot-row"><p class="note">${scope==='class'?'Mỗi tài khoản':'Mỗi tên'} giữ điểm cao nhất. Nếu bằng điểm, ai làm nhanh hơn sẽ xếp trên.</p>
     ${scope==='local'&&screen==='board'?'<button class="link" data-act="clear">Xóa điểm trên máy</button>':''}</div>`;
 }
 async function callBoard(s,post) {
@@ -1153,8 +1350,8 @@ async function callBoard(s,post) {
       method:post?'POST':'GET',mode:'cors',credentials:'omit',cache:'no-store',signal:ac.signal,
       ...(post?{headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(post)}:{})
     });
-    if(!response.ok)throw Error('HTTP '+response.status);
     const data=await response.json();
+    if(!response.ok)throw Object.assign(Error(data.error||'Chưa tải được bảng chung.'),{status:response.status});
     if(!Array.isArray(data.rows))throw Error('Dữ liệu không hợp lệ');
     return data.rows;
   } finally {clearTimeout(timeout)}
@@ -1186,45 +1383,40 @@ async function paintBoard(){
 function sendResult(){
   const a=lastResult;
   if(!API||!a||a.sent||!Object.keys(normalized(a)).length)return;
-  const initial=nameKey(a.name)==='khách'?'':a.name;
-  popup('Đăng điểm lên Top 10 chung',`<form id="postForm">
-    <p><b>${label(a.s)} · ${scoreStr(resultOf(a).score)}/10 · ${clock(a.sec)}</b></p>
-    <p>Mọi người có thể xem biệt danh, điểm, số ý đúng và thời gian của bạn. Câu trả lời được gửi để chấm lại và không lưu trên bảng.</p>
-    <label class="field" for="publicNick">Biệt danh công khai</label>
-    <input id="publicNick" type="text" maxlength="24" required autocomplete="off" value="${txt(initial)}" placeholder="Nhập biệt danh riêng" autofocus>
-    <div class="warn" id="nickWarn" role="alert"></div>
-    <p class="note">Dùng biệt danh riêng, tránh ghi thông tin cá nhân. Mỗi biệt danh chỉ giữ kết quả tốt nhất.</p>
-    <div class="actions"><button type="button" class="btn" data-act="close">Hủy</button><button class="btn solid" type="submit">Đăng điểm</button></div></form>`);
-  $('#postForm').onsubmit=async e=>{
-    e.preventDefault();
-    const name=cleanName($('#publicNick').value);
-    if(!/[\p{L}\p{N}]/u.test(name)||nameKey(name)==='khách'){
-      $('#nickWarn').textContent='Hãy chọn một biệt danh khác tên Khách.';return;
-    }
-    if(name!==$('#publicNick').value.trim()){
-      $('#publicNick').value=name;
-      $('#nickWarn').textContent='Đã bỏ ký tự đặc biệt. Bạn kiểm tra lại biệt danh nhé.';return;
-    }
+  if(!member){dialogAuth('login','post',a.owner?a.name:'');return}
+  if(a.owner&&a.owner!==member.key){
+    toast('Bài này thuộc tài khoản '+a.name+'. Hãy đăng nhập đúng tài khoản.');return;
+  }
+  const {name,ticket,key}=member;
+  confirmBox('Đăng điểm lên Top 10 chung?',`<b>${txt(name)} · ${label(a.s)} · ${scoreStr(resultOf(a).score)}/10</b><br><br>
+    Mọi người có thể xem tên tài khoản, điểm, số ý đúng và thời gian làm bài. Máy chủ chấm lại câu trả lời và chỉ lưu kết quả xếp hạng.`,'Đăng điểm',async()=>{
     const btn=$('#send'),status=$('#postStatus');
-    modal.close();
+    if(!btn||btn.disabled||member?.ticket!==ticket)return;
     btn.disabled=true;btn.textContent='Đang đăng điểm…';
     try{
-      const rows=await callBoard(a.s,{name,sec:a.sec,answers:normalized(a)});
-      a.sent=true;scope='class';
-      const rank=rows.findIndex(row=>nameKey(row.name)===nameKey(name));
-      const msg=rank<0?'Đã gửi điểm. Lần này bạn chưa lọt Top 10.':
-        `${name} đang xếp hạng ${rank+1} trên bảng chung · ${scoreStr(rows[rank].score)}/10 điểm. Lấy lần tốt nhất của mỗi biệt danh.`;
-      status.textContent=msg;
-      btn.disabled=false;btn.dataset.act='board';
-      btn.textContent='Xem Top 10 chung · '+label(a.s);
+      const rows=await callBoard(a.s,{ticket,sec:a.sec,answers:normalized(a)});
+      a.sent=true;a.owner=key;a.name=name;scope='class';
+      const rank=rows.findIndex(row=>nameKey(row.name)===key);
+      if($('#resultName')&&a===lastResult)$('#resultName').textContent=name;
+      status.textContent=rank<0?'Đã gửi điểm. Lần này bạn chưa lọt Top 10.':
+        `${name} đang xếp hạng ${rank+1} trên bảng chung · ${scoreStr(rows[rank].score)}/10 điểm. Mỗi tài khoản giữ lần làm tốt nhất.`;
+      btn.disabled=false;btn.dataset.act='board';btn.textContent='Xem Top 10 chung · '+label(a.s);
       if($('#board')&&scope==='class')paintBoard();
       toast(rank<0?'Đã gửi điểm. Bạn chưa vào Top 10.':'Đã cập nhật Top 10 chung.');
-    }catch{
-      btn.disabled=false;btn.textContent='Thử đăng lại';
-      status.textContent='Chưa đăng được điểm. Kiểm tra mạng rồi thử lại. Kết quả vẫn được giữ trên máy.';
-      toast('Chưa đăng được điểm lên bảng chung.');
+    }catch(err){
+      btn.disabled=false;
+      if(err.status===401&&member?.ticket===ticket){
+        setMember(null);
+        btn.textContent='Đăng nhập để đăng điểm';
+        status.textContent='Phiên đã hết hạn. Đăng nhập lại để tiếp tục.';
+        if(screen==='result'&&a===lastResult){navbar();dialogAuth('login','post',name,'Phiên đã hết hạn. Hãy đăng nhập lại.')}
+        return;
+      }
+      btn.textContent='Thử đăng lại';
+      status.textContent='Chưa đăng được điểm. Kết quả vẫn được giữ trên máy.';
+      toast(err.status?err.message:'Kiểm tra mạng rồi thử lại nhé.');
     }
-  };
+  });
 }
 async function copyTop(){
   const url=(location.protocol==='file:'?API+'/':location.origin+location.pathname)+'#top-'+sub;
@@ -1460,7 +1652,7 @@ function finish() {
   a.sec=elapsed(a);a.at=Date.now();
   const {score,correct}=resultOf(a);
   saveLocal(a.s,{name:a.name,score,correct,sec:a.sec,at:a.at});
-  put('draft.'+a.s,null);
+  put(draftSlot(a.s),null);
   lastResult=a;attempt=null;onlyMissed=false;setSub(a.s);scope=API?'class':'local';
   if(a.s==='gop')a.current='su';
   results();
@@ -1531,7 +1723,7 @@ function results() {
   main.className='wrap results '+a.s;
   main.innerHTML=`<div class="panel result-card">
     <div class="result-body"><div class="score-ring" style="--percent:${r.score*10}%"><div><b>${scoreStr(r.score)}</b><small>/ 10 điểm</small></div></div>
-    <div><h1>${a.s==='gop'?'Kết quả đề gộp':'Kết quả '+label(a.s)}</h1><p class="muted">${txt(a.name)} · ${clock(a.sec)}</p>
+    <div><h1>${a.s==='gop'?'Kết quả đề gộp':'Kết quả '+label(a.s)}</h1><p class="muted"><span id="resultName">${txt(a.name)}</span> · ${clock(a.sec)}</p>
       <div class="cluster stats"><span>${r.correct}/${r.total} ý đúng</span><span>${r.wrong} sai</span><span>${r.left} bỏ trống</span></div></div></div>
     ${a.s==='gop'?`<div class="split-scores">${pagesOf(a).map(p=>{
       const r=resultOf(p);
@@ -1560,7 +1752,8 @@ document.addEventListener('click',e=>{
     case 'board':scope=API?'class':'local';home(true);break;
     case 'close':modal.close();break;
     case 'theme':prefs.theme=prefs.theme==='night'?'day':'night';put('prefs',prefs);document.documentElement.dataset.theme=prefs.theme;navbar();break;
-    case 'profile':askName();break;
+    case 'profile':showProfile();break;
+    case 'join':dialogAuth('join');break;
     case 'shuffle':reshuffle();break;
     case 'switch':if(id==='shuffle')prefs.revision=(prefs.revision||0)+1;prefs[id]=!prefs[id];put('prefs',prefs);btn.setAttribute('aria-checked',prefs[id]);break;
     case 'start':begin(id);break;
@@ -1611,13 +1804,22 @@ function openRoute(){
     home(true);return;
   }
   home();
+  if(route==='dang-nhap'||route==='dang-ky'){
+    try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+    if(member)showProfile();else dialogAuth(route==='dang-ky'?'join':'login');
+    return;
+  }
   if(modes.includes(route)){
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     begin(route);
   }else imported();
 }
-window.addEventListener('hashchange',openRoute);
-openRoute();
+async function startup(){
+  await restoreAccount();
+  window.addEventListener('hashchange',openRoute);
+  openRoute();
+}
+startup();
 
 
 </script>
