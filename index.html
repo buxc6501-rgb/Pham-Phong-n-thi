@@ -9,8 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23087268'/%3E%3Cpath fill='white' d='M4 9q6 0 11 3v14q-5-3-11-3ZM28 9q-6 0-11 3v14q5-3 11-3Z'/%3E%3Ccircle cx='16' cy='7' r='3' fill='%23ffbc51'/%3E%3C/svg%3E">
 <script>
 /* CẤU HÌNH BẢNG XẾP HẠNG CHUNG
-   Để trống khi chỉ dùng một file GitHub Pages. Khi đã cài worker.js, dán URL vào giữa hai dấu nháy. */
-const BXH_API = "";
+   Đã kết nối sẵn với bảng chung. Đặt chuỗi rỗng nếu chỉ cần lưu trên máy. */
+const BXH_API = "https://su-dia-9-bxh.gladpeach512.chatgpt.site";
 </script>
 <style>
 *{box-sizing:border-box}
@@ -502,6 +502,35 @@ summary{cursor:pointer;font-weight:700}
 }
 
 
+.scopeRow{flex-wrap:wrap;gap:10px}
+.share-board{gap:22px}
+.send-btn{margin-top:12px}
+.start-row .refresh{white-space:nowrap;flex:none;font-size:.91rem;padding-inline:14px}
+.start-row:has(.refresh) .solid{padding-inline:10px;flex:auto;width:auto}
+.shuffle-btn{white-space:nowrap}
+.page-title h1{line-height:1.35}
+@media(max-width:770px){
+ .scopeRow{align-items:stretch}
+ .share-board{gap:16px}
+ .page-title .wide{display:none}
+}
+@media(max-width:570px){
+ .scopeRow .tabs,.scopeRow .share-board{width:100%}
+ .share-board{justify-content:space-between}
+ .scopeRow .tabs button{flex:1}
+ .scopeRow{gap:6px;margin-top:14px}
+ .board .entries .empty{margin-top:7px}
+ .btn.shuffle-btn{font-size:.88rem;padding:7px 11px;gap:6px}
+}
+@media(max-width:390px){
+ .start-row:has(.refresh) .solid{padding-inline:7px;gap:6px;font-size:.88rem}
+ .start-row .refresh{font-size:.865rem;padding-inline:11px}
+ .start-row{gap:8px}
+ .btn.shuffle-btn{font-size:.84rem;padding-inline:9px}
+ .result-card .actions .btn{flex:auto;font-size:.86rem;padding:9px}
+}
+
+
 </style>
 </head>
 <body>
@@ -775,6 +804,7 @@ const icons = {
  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  flag:'M5 22V4c5-5 10 5 15 0v11c-5 5-10-5-15 0',
  check:'M4 12.5 9.2 18 20 6',
+ shuffle:'M3 6h2.5c5.7 0 6.8 12 13 12H21m-3-3 3 3-3 3M3 18h2.5c2.2 0 3.7-1.9 5-4M14 9c1.3-2 2.4-3 4.5-3H21m-3-3 3 3-3 3',
  undo:'M3 11a9 9 0 1 1 2 7M3 4v7h7',
  info:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 11v6M12 7v.25',
  share:'M8 11l8-5m-8 7 8 5M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
@@ -860,7 +890,7 @@ function navbar() {
 }
 function askName(s=null) {
   popup(s?(s==='gop'?'Làm đề gộp Sử & Địa':'Làm bài '+label(s)):'Biệt danh của bạn',`<form id="nameform">
-    <p>Dùng biệt danh để lưu điểm trên bảng xếp hạng. Mỗi biệt danh giữ một kết quả tốt nhất cho từng đề.</p>
+    <p>Dùng biệt danh riêng để tránh trùng điểm với bạn khác. Sau khi nộp bài, bạn có thể chọn đăng điểm lên Top 10 chung.</p>
     <label class="field" for="nickname">Biệt danh</label>
     <input type="text" id="nickname" autocomplete="nickname" placeholder="Ví dụ: Nắng" value="${txt(prefs.name)}" maxlength="24" autofocus>
     <div class="warn" id="nameError" role="alert"></div>
@@ -887,8 +917,8 @@ function card(s) {
       <div class="cluster card-title">${i(s,28)}<h2>${b.name}</h2></div>
       <div class="types"><span>12 trắc nghiệm</span><span>${b.tf.length} đúng/sai</span>${b.short.length?`<span>${b.short.length} trả lời ngắn</span>`:''}</div>
       <div class="start-row">
-        <button class="btn solid" data-act="start" data-id="${s}" aria-label="${saved?'Tiếp tục':'Bắt đầu'} làm bài ${b.name}">${i('play',19)}${saved?`Tiếp tục · ${progress(saved).done}/${count} câu`:'Bắt đầu làm bài'}</button>
-        ${saved?`<button class="btn refresh" data-act="replace" data-id="${s}" title="Làm đề mới" aria-label="Bỏ bài dở, làm đề mới môn ${b.name}">${i('undo')}</button>`:''}
+        <button class="btn solid" data-act="start" data-id="${s}" aria-label="${saved?'Tiếp tục':'Bắt đầu'} làm bài ${b.name}">${i('play',19)}${saved?`Tiếp tục · ${progress(saved).done}/${count}`:'Bắt đầu làm bài'}</button>
+        ${saved?`<button class="btn refresh" data-act="replace" data-id="${s}" title="Làm đề mới" aria-label="Bỏ bài dở, làm đề mới môn ${b.name}">Đề mới</button>`:''}
       </div>
     </div></article>`;
 }
@@ -898,9 +928,9 @@ function combinedCard(){
     <div class="cluster combo-info"><div class="dual-icon" aria-hidden="true">
       <span>${i('su',21)}</span><span>${i('dia',22)}</span>
     </div><div><h2>Đề gộp Sử &amp; Địa</h2>
-      <p class="muted">33 câu · 2 trang · Tráo riêng từng môn</p></div></div>
-    <div class="start-row"><button data-act="start" data-id="gop" class="btn solid">${i('play',18)}${saved?'Tiếp tục · '+overallProgress(saved).done+'/33 câu':'Làm đề gộp'}</button>
-      ${saved?`<button class="btn refresh" data-act="replace" data-id="gop" aria-label="Bỏ bài dở, làm đề gộp mới">${i('undo')}</button>`:''}
+      <p class="muted">33 câu · 2 trang · Xáo riêng từng môn</p></div></div>
+    <div class="start-row"><button data-act="start" data-id="gop" class="btn solid">${i('play',18)}${saved?'Tiếp tục · '+overallProgress(saved).done+'/33':'Làm đề gộp'}</button>
+      ${saved?`<button class="btn refresh" data-act="replace" data-id="gop" aria-label="Bỏ bài dở, làm đề gộp mới">Đề mới</button>`:''}
     </div></article>`;
 }
 function home(onlyBoard=false) {
@@ -909,7 +939,7 @@ function home(onlyBoard=false) {
   navbar();
   main.innerHTML=`${onlyBoard ? `<div class="row"><h1>Bảng xếp hạng</h1><button class="link" data-act="home">${i('book',18)} Luyện đề</button></div>` :
    `<div class="row heading"><h1>Chọn đề <span class="under">ôn tập${underline}</span></h1>
-     <div class="cluster switches">${toggle('shuffle','Tráo câu hỏi') }${toggle('options','Đảo đáp án')}</div></div>
+     <div class="cluster switches">${toggle('shuffle','Xáo câu hỏi') }${toggle('options','Đảo đáp án')}</div></div>
      <section class="subjects" aria-label="Hai môn ôn tập">${subjects.map(card).join('')}</section>${combinedCard()}`}
     <section class="panel board ${onlyBoard?'solo':''}" id="board" aria-label="Bảng xếp hạng"></section>
     <div class="cluster note home-note">${i('info',16)}${volatile?'Trình duyệt đang chặn lưu dữ liệu. Điểm chỉ có trong phiên này.':'Mỗi đề chấm theo thang 10. Trong đề gộp, mỗi môn chiếm 5 điểm.'}</div>`;
@@ -917,24 +947,81 @@ function home(onlyBoard=false) {
 }
 
 
-
-// Tạo một đề. Chỉ đổi vị trí hiển thị, không sửa câu chữ hoặc gán lại đáp án.
-function mix(original,active) {
-  const a=[...original];
-  if(!active||a.length<2) return a;
-  for(let j=a.length-1;j>0;j--){
+// Số câu và ký hiệu gốc là khóa chấm bài. Xáo độc lập từng nhóm trong mỗi môn.
+function mix(original,active,previous) {
+  const a=[...original], n=a.length;
+  if(!active||n<2)return a;
+  const id=v=>v?.n??v;
+  const before=previous?.length===n?previous:original;
+  for(let j=n-1;j>0;j--){
     const k=Math.floor(Math.random()*(j+1));
     [a[k],a[j]]=[a[j],a[k]];
   }
-  if(a.length>2&&a.every((v,j)=>v===original[j])) a.push(a.shift());
+  // Đổi chỗ cả các phần tử ngẫu nhiên trùng vị trí cũ, kể cả nhóm chỉ có hai câu.
+  const fixed=[];
+  for(let j=0;j<n;j++)if(id(a[j])===id(before[j]))fixed.push(j);
+  if(fixed.length===1){
+    const j=fixed[0], k=(j+1+Math.floor(Math.random()*(n-1)))%n;
+    [a[k],a[j]]=[a[j],a[k]];
+  }else if(fixed.length>1){
+    const first=a[fixed[0]];
+    for(let j=1;j<fixed.length;j++)a[fixed[j-1]]=a[fixed[j]];
+    a[fixed[fixed.length-1]]=first;
+  }
+  // Câu mở đầu khác cả đề giấy và lần trước để dễ nhận ra đã xáo.
+  if(n>3&&typeof a[0]==='object'&&id(a[0])===id(original[0])){
+    const k=a.findIndex((v,j)=>j>0&&id(v)!==id(before[0])&&id(before[j])!==id(a[0]));
+    if(k>0)[a[k],a[0]]=[a[0],a[k]];
+  }
   return a;
 }
-function makeOrder(s,shuffle,opts) {
-  const b=SUBJECTS[s];
-  const mc=b.mc.map((q,j)=>({kind:'mc',n:j+1,order:mix(ABC,opts)}));
-  const tf=b.tf.map((q,j)=>({kind:'tf',n:b.mc.length+1+j,order:mix(Object.keys(q.items),shuffle)}));
+function makeOrder(s,shuffle,opts,previous=[]) {
+  const b=SUBJECTS[s],old=new Map(previous.map(q=>[q.n,q.order]));
+  const mc=b.mc.map((q,j)=>({kind:'mc',n:j+1,order:mix(ABC,opts,old.get(j+1))}));
+  const tf=b.tf.map((q,j)=>{
+    const n=b.mc.length+1+j;
+    return {kind:'tf',n,order:mix(Object.keys(q.items),shuffle,old.get(n))};
+  });
   const short=b.short.map((q,j)=>({kind:'short',n:b.mc.length+b.tf.length+1+j}));
-  return [...mix(mc,shuffle), ...mix(tf,shuffle), ...mix(short,shuffle)];
+  const group=(kind,values)=>mix(values,shuffle,previous.filter(q=>q.kind===kind));
+  return [...group('mc',mc),...group('tf',tf),...group('short',short)];
+}
+function updateLayout(page,p,force=false){
+  const changed=(page.revision??0)!==(p.revision??0)||(page.setting??page.shuffle)!==p.shuffle;
+  const reorder=force||changed;
+  if(!reorder&&page.options===p.options)return false;
+  if(reorder){
+    const marked=new Set(page.flags.map(j=>page.list[j]?.n));
+    page.shuffle=force||p.shuffle;
+    page.setting=p.shuffle;
+    page.revision=p.revision??0;
+    page.list=makeOrder(page.s,page.shuffle,p.options,page.list);
+    page.flags=page.list.flatMap((q,j)=>marked.has(q.n)?[j]:[]);
+    page.pos=0;
+  }else{
+    for(const q of page.list)if(q.kind==='mc')q.order=mix(ABC,p.options,q.order);
+  }
+  page.options=p.options;
+  return true;
+}
+function syncAttempt(a,p){
+  let changed=false;
+  const blank=pagesOf(a).every(page=>!progress(page).count&&!page.flags.length);
+  for(const page of pagesOf(a)){
+    if(updateLayout(page,p,blank&&p.shuffle))changed=true;
+  }
+  return changed;
+}
+function rememberLayout(a){
+  put('order.'+a.s,Object.fromEntries(pagesOf(a).map(page=>[page.s,page.list])));
+}
+function reshuffle(){
+  if(screen!=='quiz'||!attempt)return;
+  const page=pageOf(attempt);
+  updateLayout(page,prefs,true);
+  rememberLayout(attempt);
+  showPage();
+  toast('Đã xáo lại '+label(page.s)+'. Câu trả lời và dấu cờ được giữ nguyên.');
 }
 function question(s,q){
   const b=SUBJECTS[s];
@@ -1005,22 +1092,30 @@ function saveDraft(){if(screen==='quiz'&&attempt)put('draft.'+attempt.s,attempt)
 function begin(s,force=false) {
   if(!modes.includes(s))return;
   const old=loadAttempt(s);
-  if(old&&!force){attempt=old;showPage(true);return}
+  if(old&&!force){
+    attempt=old;
+    const changed=syncAttempt(old,prefs);
+    rememberLayout(old);
+    showPage(true);
+    if(changed)toast('Đã cập nhật thứ tự đề. Câu trả lời và dấu cờ được giữ nguyên.');
+    return;
+  }
   if(old&&force){
     confirmBox('Làm đề mới?','Bài '+label(s)+' đang làm sẽ bị xóa. Điểm những lần đã nộp vẫn được giữ.','Làm đề mới',()=>{put('draft.'+s,null);begin(s)});
     return;
   }
   if(prefs.name)newAttempt(s);else askName(s);
 }
-function createAttempt(s,p) {
+function createAttempt(s,p,previous={}) {
   const common={name:cleanName(p.name)||'Khách',start:Date.now()};
-  const section=id=>({s:id,list:makeOrder(id,p.shuffle,p.options),answers:{},pos:0,flags:[],options:p.options,shuffle:p.shuffle});
+  const section=id=>({s:id,list:makeOrder(id,p.shuffle,p.options,previous[id]),revision:p.revision??0,answers:{},pos:0,flags:[],options:p.options,shuffle:p.shuffle});
   // Mỗi môn sinh danh sách riêng đúng một lần. Chuyển trang luôn dùng lại danh sách đã sinh.
   if(s==='gop')return {...common,s,current:'su',sections:{su:section('su'),dia:section('dia')}};
   return {...common,...section(s)};
 }
 function newAttempt(s) {
-  attempt=createAttempt(s,prefs);
+  attempt=createAttempt(s,prefs,get('order.'+s,{}));
+  rememberLayout(attempt);
   showPage();
 }
 function setSub(s) {
@@ -1039,7 +1134,7 @@ function saveLocal(s,r) {
 }
 function boardContent(rows,s) {
   if(!rows.length) return `<div class="empty">${podium}<div><b>Chưa có điểm · ${label(s)}</b>
-    <p class="note">${scope==='local'?'Hoàn thành một bài để ghi tên vào Top 10.':'Gửi điểm sau khi nộp bài để tham gia bảng xếp hạng chung.'}</p></div></div>`;
+    <p class="note">${scope==='local'?'Hoàn thành một bài để ghi tên vào Top 10.':'Nộp bài rồi chọn “Đăng điểm lên Top 10 chung” để cả lớp thấy điểm của bạn.'}</p></div></div>`;
   return `<div class="table-box"><table class="rank ${s}">
     <thead><tr><th>Hạng</th><th>Biệt danh</th><th class="wide">Số ý đúng</th><th>Thời gian</th><th>Điểm</th></tr></thead>
     <tbody>${rows.slice(0,10).map((r,k)=>`<tr class="${nameKey(prefs.name)===nameKey(r.name)?'me':''}">
@@ -1056,7 +1151,7 @@ async function callBoard(s,post) {
   try {
     const response=await fetch(API+'/scores?subject='+encodeURIComponent(s),{
       method:post?'POST':'GET',mode:'cors',credentials:'omit',cache:'no-store',signal:ac.signal,
-      ...(post?{headers:{'Content-Type':'application/json'},body:JSON.stringify(post)}:{})
+      ...(post?{headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(post)}:{})
     });
     if(!response.ok)throw Error('HTTP '+response.status);
     const data=await response.json();
@@ -1069,35 +1164,92 @@ async function paintBoard(){
   if(!target)return;
   target.innerHTML=`<div class="row board-head"><div class="cluster board-title">${trophy}
     <div><h2>${screen==='board'?'Top 10':'Bảng xếp hạng'}</h2>
-    <p class="note">${screen==='board'?'':'Top 10 · '}${scope==='class'?'Bảng chung':'Trên máy này'}</p></div></div>
+    <p class="note">${screen==='board'?'':'Top 10 · '}${scope==='class'?'<span id="publicState">Công khai · Tự cập nhật</span>':'Trên máy này'}</p></div></div>
     <div class="tabs" role="group" aria-label="Xếp hạng theo đề">${modes.map(v=>`<button class="${v}" aria-pressed="${v===s}" data-act="subject" data-id="${v}">${label(v)}</button>`).join('')}</div>
     </div>
-    ${API?`<div class="row scopeRow"><button class="link" data-act="scope">${scope==='class'?'Xem trên máy này':'Xem bảng chung'}</button>${scope==='class'?`<button class="link" data-act="reload">${i('undo',16)} Làm mới</button>`:''}</div>`:''}
+    ${API?`<div class="row scopeRow">
+      <div class="tabs" role="group" aria-label="Phạm vi xếp hạng"><button data-act="scope" data-id="class" aria-pressed="${scope==='class'}">Bảng chung</button><button data-act="scope" data-id="local" aria-pressed="${scope==='local'}">Máy này</button></div>
+      ${scope==='class'?`<div class="cluster share-board"><button class="link" data-act="copyTop">${i('share',17)} Sao chép link</button><button class="link" data-act="reload">${i('undo',16)} Làm mới</button></div>`:''}</div>`:''}
     <div class="entries" aria-live="polite"></div>`;
   const box=$('.entries',target);
   if(scope==='local'){box.innerHTML=boardContent(localRows(s),s);return}
+  lastBoardRead=Date.now();
   box.innerHTML='<div class="empty">Đang tải bảng chung…</div>';
   try {
     const rows=await callBoard(s);
-    if(tag===boardReq)box.innerHTML=boardContent(rows,s);
+    if(tag===boardReq){const html=boardContent(rows,s);box.innerHTML=html;box.dataset.loaded=html}
   } catch {
+    if(tag===boardReq&&$('#publicState'))$('#publicState').textContent='Chưa thể cập nhật';
     if(tag===boardReq)box.innerHTML='<div class="empty"><div><b>Chưa kết nối được bảng chung</b><p class="note">Bạn vẫn có thể làm bài và xem điểm đã lưu trên máy này.</p></div><button class="btn sm" data-act="reload">Thử lại</button></div>';
   }
 }
 function sendResult(){
   const a=lastResult;
-  if(!API||!a||a.sent)return;
-  confirmBox('Gửi điểm lên bảng chung?',`Biệt danh <b>${txt(a.name)}</b>, điểm và thời gian làm bài sẽ hiển thị với mọi người. Hệ thống gửi câu trả lời để chấm lại và chỉ lưu kết quả xếp hạng.`,'Gửi điểm',async()=>{
-    const btn=$('#send');
-    if(!btn)return;
-    btn.disabled=true;btn.textContent='Đang gửi…';
+  if(!API||!a||a.sent||!Object.keys(normalized(a)).length)return;
+  const initial=nameKey(a.name)==='khách'?'':a.name;
+  popup('Đăng điểm lên Top 10 chung',`<form id="postForm">
+    <p><b>${label(a.s)} · ${scoreStr(resultOf(a).score)}/10 · ${clock(a.sec)}</b></p>
+    <p>Mọi người có thể xem biệt danh, điểm, số ý đúng và thời gian của bạn. Câu trả lời được gửi để chấm lại và không lưu trên bảng.</p>
+    <label class="field" for="publicNick">Biệt danh công khai</label>
+    <input id="publicNick" type="text" maxlength="24" required autocomplete="off" value="${txt(initial)}" placeholder="Nhập biệt danh riêng" autofocus>
+    <div class="warn" id="nickWarn" role="alert"></div>
+    <p class="note">Dùng biệt danh riêng, tránh ghi thông tin cá nhân. Mỗi biệt danh chỉ giữ kết quả tốt nhất.</p>
+    <div class="actions"><button type="button" class="btn" data-act="close">Hủy</button><button class="btn solid" type="submit">Đăng điểm</button></div></form>`);
+  $('#postForm').onsubmit=async e=>{
+    e.preventDefault();
+    const name=cleanName($('#publicNick').value);
+    if(!/[\p{L}\p{N}]/u.test(name)||nameKey(name)==='khách'){
+      $('#nickWarn').textContent='Hãy chọn một biệt danh khác tên Khách.';return;
+    }
+    if(name!==$('#publicNick').value.trim()){
+      $('#publicNick').value=name;
+      $('#nickWarn').textContent='Đã bỏ ký tự đặc biệt. Bạn kiểm tra lại biệt danh nhé.';return;
+    }
+    const btn=$('#send'),status=$('#postStatus');
+    modal.close();
+    btn.disabled=true;btn.textContent='Đang đăng điểm…';
     try{
-      await callBoard(a.s,{name:a.name,sec:a.sec,answers:normalized(a)});
-      a.sent=true;scope='class';btn.textContent='Đã gửi điểm';
-      toast('Đã gửi điểm lên bảng chung.');
-    }catch{btn.disabled=false;btn.textContent='Thử gửi lại';toast('Chưa gửi được. Điểm trên máy vẫn được giữ.')}
-  });
+      const rows=await callBoard(a.s,{name,sec:a.sec,answers:normalized(a)});
+      a.sent=true;scope='class';
+      const rank=rows.findIndex(row=>nameKey(row.name)===nameKey(name));
+      const msg=rank<0?'Đã gửi điểm. Lần này bạn chưa lọt Top 10.':
+        `${name} đang xếp hạng ${rank+1} trên bảng chung · ${scoreStr(rows[rank].score)}/10 điểm. Lấy lần tốt nhất của mỗi biệt danh.`;
+      status.textContent=msg;
+      btn.disabled=false;btn.dataset.act='board';
+      btn.textContent='Xem Top 10 chung · '+label(a.s);
+      if($('#board')&&scope==='class')paintBoard();
+      toast(rank<0?'Đã gửi điểm. Bạn chưa vào Top 10.':'Đã cập nhật Top 10 chung.');
+    }catch{
+      btn.disabled=false;btn.textContent='Thử đăng lại';
+      status.textContent='Chưa đăng được điểm. Kiểm tra mạng rồi thử lại. Kết quả vẫn được giữ trên máy.';
+      toast('Chưa đăng được điểm lên bảng chung.');
+    }
+  };
 }
+async function copyTop(){
+  const url=(location.protocol==='file:'?API+'/':location.origin+location.pathname)+'#top-'+sub;
+  try{await navigator.clipboard.writeText(url);toast('Đã sao chép link Top 10 · '+label(sub)+'.')}
+  catch{popup('Link Top 10 · '+label(sub),`<textarea readonly id="copy">${txt(url)}</textarea>`);$('#copy').select()}
+}
+// Làm mới âm thầm, không thay đổi tab, vị trí cuộn hay nút đang được chọn.
+let lastBoardRead=0;
+async function refreshShared(){
+  if(document.hidden||!API||scope!=='class'||!$('#board .entries')||Date.now()-lastBoardRead<4000)return;
+  const box=$('#board .entries'),s=sub,tag=boardReq;
+  lastBoardRead=Date.now();
+  try{
+    const rows=await callBoard(s);
+    if(tag!==boardReq||scope!=='class'||!box.isConnected)return;
+    const html=boardContent(rows,s);
+    if(box.dataset.loaded!==html){box.innerHTML=html;box.dataset.loaded=html}
+    const state=$('#publicState');if(state)state.textContent='Công khai · Tự cập nhật';
+  }catch{
+    const state=$('#publicState');if(state&&tag===boardReq)state.textContent='Chưa thể cập nhật · Thử làm mới';
+  }
+}
+setInterval(refreshShared,20000);
+document.addEventListener('visibilitychange',refreshShared);
+window.addEventListener('focus',refreshShared);
 // Chia sẻ thủ công qua liên kết khi chỉ có GitHub Pages. Chỉ có thông tin kết quả, không có đáp án.
 async function shareResult(){
   const a=lastResult,r=resultOf(a);
@@ -1226,7 +1378,8 @@ function showPage(restore=false) {
   main.className='wrap quiz '+a.s+(combined?' combined':'');
   main.innerHTML=`<section class="exam-page">
     <div class="row page-title"><h1>${combined?'Trang '+(a.s==='su'?'1':'2')+' · ':''}${label(a.s)}</h1>
-      <span class="note">${a.list.length} câu · ${progress(a).total} ý</span></div>
+      <div class="cluster"><span class="note wide">${a.list.length} câu · ${progress(a).total} ý</span>
+      <button class="btn sm soft shuffle-btn" data-act="shuffle" title="Xáo riêng môn ${label(a.s)}, giữ bài đang làm">${i('shuffle',18)}Xáo lại</button></div></div>
     ${a.list.map((q,j)=>renderQuestion(a,q,j)).join('')}
     <div class="page-actions">${combined?switchBtn:''}${next?'':submitBtn}</div></section>
     <aside class="panel" id="palette"></aside>
@@ -1308,7 +1461,7 @@ function finish() {
   const {score,correct}=resultOf(a);
   saveLocal(a.s,{name:a.name,score,correct,sec:a.sec,at:a.at});
   put('draft.'+a.s,null);
-  lastResult=a;attempt=null;onlyMissed=false;setSub(a.s);scope='local';
+  lastResult=a;attempt=null;onlyMissed=false;setSub(a.s);scope=API?'class':'local';
   if(a.s==='gop')a.current='su';
   results();
 }
@@ -1388,9 +1541,9 @@ function results() {
       <button class="btn solid" data-act="retry">${i('undo',18)}Làm lại</button>
       <button class="btn" data-act="board">${i('trophy',19)}Top 10</button>
       <button class="btn" data-act="share">${i('share',18)}Chia sẻ</button>
-      ${API?`<button class="btn soft" id="send" data-act="send" ${a.sent?'disabled':''}>${a.sent?'Đã gửi điểm':'Gửi lên bảng chung'}</button>`:''}
     </div>
-    <p class="note">${volatile?'Trình duyệt chặn lưu điểm lâu dài.':'Đã lưu kết quả trên máy này.'} ${API&&!a.sent?'Chỉ gửi điểm lên bảng chung khi bạn chọn gửi.':''}</p>
+    ${API&&r.left<r.total?`<button class="btn soft full send-btn" id="send" data-act="send" ${a.sent?'disabled':''}>${i('trophy',19)}${a.sent?'Đã đăng điểm':'Đăng điểm lên Top 10 chung'}</button>`:''}
+    <p class="note" id="postStatus" role="status">${volatile?'Trình duyệt chặn lưu điểm lâu dài.':'Đã lưu kết quả trên máy này.'} ${API&&!a.sent?(r.left===r.total?'Cần trả lời ít nhất một ý để đăng điểm.':'Chỉ công khai khi bạn chọn đăng điểm.'):''}</p>
     </div>
     <div class="row review-head"><h2>Xem lại bài</h2><div class="tabs" id="filter" role="group" aria-label="Lọc câu hỏi"></div></div>
     <div id="review-tabs"></div><div id="review"></div>
@@ -1404,11 +1557,12 @@ document.addEventListener('click',e=>{
   const {act,id}=btn.dataset;
   switch(act){
     case 'home':home();break;
-    case 'board':home(true);break;
+    case 'board':scope=API?'class':'local';home(true);break;
     case 'close':modal.close();break;
     case 'theme':prefs.theme=prefs.theme==='night'?'day':'night';put('prefs',prefs);document.documentElement.dataset.theme=prefs.theme;navbar();break;
     case 'profile':askName();break;
-    case 'switch':prefs[id]=!prefs[id];put('prefs',prefs);btn.setAttribute('aria-checked',prefs[id]);break;
+    case 'shuffle':reshuffle();break;
+    case 'switch':if(id==='shuffle')prefs.revision=(prefs.revision||0)+1;prefs[id]=!prefs[id];put('prefs',prefs);btn.setAttribute('aria-checked',prefs[id]);break;
     case 'start':begin(id);break;
     case 'replace':begin(id,true);break;
     case 'leave':saveDraft();home();toast('Đã giữ bài đang làm. Đồng hồ vẫn chạy.');break;
@@ -1423,8 +1577,9 @@ document.addEventListener('click',e=>{
     case 'filter':onlyMissed=id==='1';paintReview();break;
     case 'retry':begin(lastResult.s);break;
     case 'subject':setSub(id);paintBoard();break;
+    case 'copyTop':copyTop();break;
     case 'reload':paintBoard();break;
-    case 'scope':scope=scope==='local'?'class':'local';paintBoard();break;
+    case 'scope':if(scope!==id){scope=id;paintBoard()}break;
     case 'clear':confirmBox('Xóa điểm '+label(sub)+'?','Chỉ xóa bảng điểm của đề này trong trình duyệt hiện tại. Các bài đang làm vẫn được giữ.','Xóa điểm',()=>{put('top.'+sub,[]);paintBoard()});break;
     case 'share':shareResult();break;
     case 'send':sendResult();break;
@@ -1448,7 +1603,14 @@ function openRoute(){
   const route=location.hash.slice(1);
   if(route==='main'&&main.children.length)return;
   if(modal.open)modal.close();
-  saveDraft();home();
+  saveDraft();
+  if(/^top(?:-(su|dia|gop))?$/.test(route)){
+    setSub(route.slice(4)||'su');
+    scope=API?'class':'local';
+    try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+    home(true);return;
+  }
+  home();
   if(modes.includes(route)){
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     begin(route);
