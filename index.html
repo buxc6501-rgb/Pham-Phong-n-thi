@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f8fa">
-<meta name="description" content="Luyện đề Lịch sử và Địa lí lớp 9. Tráo câu hỏi, làm bài, xem đáp án và bảng xếp hạng từng môn.">
-<title>Sử Địa 9 · Luyện đề</title>
+<meta name="description" content="Luyện đề Lịch sử, Địa lí và Tin học lớp 9. Tráo câu hỏi, làm bài, xem đáp án và bảng xếp hạng từng môn.">
+<title>Ôn tập 9 · Lịch sử, Địa lí và Tin học</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23087268'/%3E%3Cpath fill='white' d='M4 9q6 0 11 3v14q-5-3-11-3ZM28 9q-6 0-11 3v14q5-3 11-3Z'/%3E%3Ccircle cx='16' cy='7' r='3' fill='%23ffbc51'/%3E%3C/svg%3E">
 <script>
 /* CẤU HÌNH BẢNG XẾP HẠNG CHUNG
-   Đã kết nối sẵn với bảng chung. Đặt chuỗi rỗng nếu chỉ cần lưu trên máy. */
+   Môn học, tài khoản và bảng xếp hạng dùng chung máy chủ. */
 const BXH_API = "https://su-dia-9-bxh.gladpeach512.chatgpt.site";
 </script>
 <style>
@@ -627,6 +627,113 @@ summary{cursor:pointer;font-weight:700}
 @media(max-width:360px){.numerical .short-input{padding-right:106px}}
 
 </style>
+<style>
+[hidden]{display:none!important}
+.welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:18px;background:var(--mint);padding:16px 22px;margin:0 0 26px;color:var(--ink);font-size:1rem;line-height:1.55}
+#welcome-title{font-size:1.23rem;font-weight:700;letter-spacing:-.025em;color:var(--teal-fg);margin:0 0 3px}
+.welcome p:nth-child(2) strong:last-child{color:var(--teal-fg);white-space:nowrap}
+.special-wish{margin-top:5px;color:var(--teal-fg);font-weight:700;text-wrap:pretty}
+.special-wish span{display:inline-block;margin-left:2px}
+.admin-shortcut{min-height:38px;white-space:nowrap;gap:6px;font-size:.875rem;background:var(--mint);color:var(--teal-fg);padding:8px 12px;border-radius:12px}
+.admin-shortcut:hover,.admin-shortcut:focus-visible{box-shadow:inset 0 0 0 1.5px var(--teal-fg)}
+@media(max-width:1050px){
+ #top:has(.admin-shortcut) .profile .label,#top:has(.admin-shortcut) .profile .ico{display:none}
+ #top:has(.admin-shortcut) .profile{padding:0;border:0}
+ #top:has(.admin-shortcut) .account{gap:6px}
+}
+@media(max-width:880px){#top:has(.admin-shortcut) nav button:first-child{display:none}}
+@media(max-width:535px){
+ #top:has(.admin-shortcut) nav span,#top .admin-shortcut .ico{display:none}
+ #top:has(.admin-shortcut){gap:3px}
+ #top:has(.admin-shortcut) nav button{padding:4px}
+ #top:has(.admin-shortcut) .account{gap:4px}
+ #top .admin-shortcut{min-height:35px;padding:7px 8px;font-size:.8125rem}
+}
+@media(max-width:376px){
+ #top:has(.admin-shortcut) .logo svg{width:26px}
+ #top:has(.admin-shortcut) .account{gap:2px}
+ #top:has(.admin-shortcut) .avatar{width:31px;height:31px}
+ #top:has(.admin-shortcut) .icon-btn{width:29px}
+}
+@media(max-width:342px){#top:has(.admin-shortcut) .logo svg{display:none}}
+.welcome-plane{width:clamp(94px,11vw,136px);flex:none;color:var(--teal-fg)}
+@media(max-width:760px){
+ .welcome{display:block;padding:14px 16px 16px;margin-bottom:21px;line-height:1.5}
+ #welcome-title{padding-right:88px;font-size:1.14rem;margin-bottom:8px}
+ .welcome-plane{position:absolute;top:4px;right:12px;width:76px}
+}
+.tin{--accent:#6543b9;--fg:#5e36ae;--tint:#eee9ff}
+[data-theme=night] .tin{--accent:#7354c9;--fg:#c3afff;--tint:#362a52}
+.tin .art{background-image:none}
+.tin .art svg:not(.ico){position:absolute;inset:0;width:100%;height:100%}
+.heading:has(+.intro-note){margin-bottom:0}
+.intro-note{font-size:.9rem;line-height:1.45;color:var(--muted);margin:16px 0 22px;gap:8px}
+.intro-note svg{color:var(--teal-fg);flex:none}
+.account-form select,.directory select{font:inherit;color:var(--ink);background:var(--panel);border-radius:12px;border:1.5px solid var(--line);padding:10px 12px;min-height:44px;width:100%}
+.account-form select:focus,.directory select:focus{outline:2px solid var(--fg);outline-offset:1px}
+.required{font-weight:400;color:var(--muted);font-size:.84rem}
+.locked{font-size:.82rem;line-height:1.4;color:var(--muted);display:flex;align-items:flex-start;gap:6px;margin:7px 0 0}
+.locked .ico{flex:none;margin-top:1px}
+.login-user,.intro-note{gap:10px}
+.login-user b{overflow-wrap:anywhere}
+.login-user .locked{margin-top:4px;color:var(--teal-fg);align-items:center}
+.open-admin,#switchAccount{margin-top:14px}
+.directory{padding:22px}
+.directory select{width:auto}
+.user-filters{justify-content:flex-start;gap:10px}
+.user-filters input{flex:1}
+.user-filters button{min-height:44px}
+.roster td:first-child,.roster th:first-child{text-align:left;width:42%;overflow-wrap:anywhere}
+.roster td:last-child{color:var(--muted);font-weight:400}
+.directory .foot-row{margin-block:18px 4px}
+#directoryRows[aria-busy=true]{opacity:.6}
+#postStatus{font-size:.94rem;color:var(--fg);font-weight:700}
+.board .scopeRow{justify-content:flex-end;margin:7px 0 3px}
+.start-row button[aria-busy=true]{opacity:.65}
+.start-row button[aria-busy=true] .ico{display:none}
+.start-row button[aria-busy=true]:before{content:'';border:2px solid currentColor;border-right-color:transparent;border-radius:50%;width:15px;height:15px;animation:loadspin 1s linear infinite}
+@keyframes loadspin{to{transform:rotate(360deg)}}
+@media(min-width:761px){
+ .subjects{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .card-body{padding:18px}
+ .card .types{font-size:.89rem;gap:5px 9px;margin:10px 0 18px}
+ .card .types span{gap:9px}
+ .card-title h2{font-size:1.47rem}
+ .board .tabs button{padding-inline:14px}
+ .count{left:12px;top:12px;padding:5px 10px;font-size:.78rem}
+}
+@media(min-width:761px) and (max-width:980px){
+ .subjects{gap:12px}
+ .card-body{padding:13px}
+ .card .types{font-size:.795rem;gap:4px 6px}
+ .card .types span{gap:6px}
+ .card .start-row .solid{font-size:.9rem;padding-inline:5px}
+ .card .start-row:has(.refresh){flex-direction:column;gap:3px}
+ .card .start-row:has(.refresh) .solid,.card .start-row .refresh{width:100%}
+ .card .start-row .refresh{padding:6px}
+ .board .tabs button{padding-inline:10px}
+}
+@media(max-width:760px){
+ .intro-note{align-items:flex-start;font-size:.837rem;margin:13px 0 17px;gap:7px}
+ .intro-note .ico{margin-top:2px}
+ .board .tabs{gap:2px}
+ .board .tabs button{padding:9px 4px;font-size:clamp(.74rem,3.5vw,.9rem)}
+ .directory{padding:14px}
+ .user-filters{flex-wrap:wrap}
+ .user-filters #findUser{flex-basis:100%}
+ .user-filters select{min-width:0;flex:1;font-size:.93rem}
+ .roster td:first-child,.roster th:first-child{width:40%}
+ .roster td,.roster th{font-size:.79rem}
+ .roster td:last-child,.roster th:last-child{padding-right:4px}
+ .locked{font-size:.78rem}
+}
+@media(max-width:354px){
+ .board .tabs button{padding:8px 2px;font-size:.72rem}
+ .roster td,.roster th{font-size:.73rem;padding:10px 3px}
+}
+
+
+</style>
 </head>
 <body>
 <a href="#main" class="skip">Đến nội dung chính</a>
@@ -638,207 +745,74 @@ summary{cursor:pointer;font-weight:700}
 <script>
 'use strict';
 // Dữ liệu bám theo số câu trên đề giấy. Mỗi đáp án gắn với vị trí GỐC.
-// Sửa ở đây nếu cần. Khi dùng BXH chung, sửa đáp án tương ứng ở worker.js.
-const SUBJECTS = {
-  su: {
-    name: 'Lịch sử',
-    mc: [
-      ['Trong Tổng khởi nghĩa tháng Tám năm 1945, nhân dân ở những nơi nào sau đây giành được chính quyền sớm nhất trong cả nước?',
-        'Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.',
-        'Hà Nội, Hải Dương, Sài Gòn, Quảng Nam.',
-        'Quảng Nam, Hải Dương, Hà Tĩnh, Thái Nguyên.',
-        'Bắc Giang, Thanh Hóa, Quảng Bình, Hà Tĩnh.'],
-      ['Ngày 19/8/1945 trong lịch sử Cách mạng tháng Tám ở Việt Nam gắn liền với thắng lợi của',
-        'cuộc khởi nghĩa giành chính quyền ở Thái Nguyên.',
-        'nhân dân Hà Nội tổng khởi nghĩa giành chính quyền thắng lợi.',
-        'quần chúng ở Huế khởi nghĩa giành chính quyền toàn thắng.',
-        'hơn 1 triệu người dân Sài Gòn biểu tình giành chính quyền.'],
-      ['Ngày 2/9/1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đã đọc Tuyên ngôn Độc lập khai sinh ra nước',
-        'Cộng hòa miền Nam Việt Nam.',
-        'Cộng hòa xã hội chủ nghĩa Việt Nam.',
-        'Việt Nam Dân chủ Cộng hòa.',
-        'Việt Nam độc lập đồng minh.'],
-      ['Trong Tổng khởi nghĩa tháng Tám năm 1945, nhân dân các đô thị lớn lần lượt giành được chính quyền theo trình tự là',
-        'Huế, Hà Nội, Sài Gòn.',
-        'Sài Gòn, Huế, Hà Nội.',
-        'Hà Nội, Sài Gòn, Huế.',
-        'Hà Nội, Huế, Sài Gòn.'],
-      ['Trong thời kì Chiến tranh lạnh, để đối phó với "Kế hoạch Mác-san" của Mỹ, Liên Xô và các nước xã hội chủ nghĩa đã',
-        'thành lập Hội đồng Tương trợ kinh tế (SEV).',
-        'thành lập Tổ chức Hiệp ước Vác-sa-va.',
-        'viện trợ 13 tỉ USD cho các nước Tây Âu.',
-        'thực hiện lệnh phong tỏa hải quân ở châu Âu.'],
-      ['Cuộc chạy đua về quân sự và khoa học – kĩ thuật giữa Mỹ và Liên Xô giai đoạn 1945 – 1958 được thể hiện qua việc hai nước lần lượt',
-        'đưa con người đặt chân lên Mặt Trăng.',
-        'phóng tàu vũ trụ có người lái vào quỹ đạo của Trái Đất.',
-        'chế tạo bom nguyên tử và phóng vệ tinh nhân tạo.',
-        'phóng các trạm vũ trụ có người lái và tàu thăm dò sao Hỏa.'],
-      ['Từ năm 1950 đến nửa đầu những năm 70 của thế kỉ XX, Liên Xô trở thành cường quốc công nghiệp đứng ở vị trí',
-        'thứ nhất trên thế giới.',
-        'thứ hai trên thế giới.',
-        'thứ ba trên thế giới.',
-        'thứ tư trên thế giới.'],
-      ['Nước đầu tiên trên thế giới phóng thành công vệ tinh nhân tạo là',
-        'Mỹ.', 'Anh.', 'Pháp.', 'Liên Xô.'],
-      ['Trong giai đoạn 1945 – 1991, hai đảng chính trị thay nhau cầm quyền ở nước Mỹ là',
-        'Đảng Dân chủ và Đảng Cộng hòa.',
-        'Đảng Bảo thủ và Đảng Cộng hòa.',
-        'Đảng Tự do và Đảng Bảo thủ.',
-        'Đảng Tự do và Đảng Dân chủ.'],
-      ['Sau Chiến tranh thế giới thứ hai, Mỹ triển khai “Chiến lược toàn cầu” nhằm mục tiêu',
-        'chống phá các nước xã hội chủ nghĩa, đàn áp phong trào giải phóng dân tộc và làm bá chủ thế giới.',
-        'đàn áp phong trào giải phóng dân tộc, thành lập các tổ chức và căn cứ quân sự khắp nơi trên thế giới.',
-        'lôi kéo các nước nhận viện trợ thành đồng minh, chống phá Liên Xô và các nước xã hội chủ nghĩa khác.',
-        'thành lập các tổ chức và căn cứ quân sự khắp nơi trên thế giới tiến tới xác lập địa vị thống trị thế giới.'],
-      ['Sau Chiến tranh thế giới thứ hai, phong trào giải phóng dân tộc ở Mỹ La-tinh bùng nổ mạnh mẽ nhằm',
-        'chống lại sự tái chiếm của các nước thực dân Tây Âu.',
-        'thiết lập liên minh quân sự phòng thủ chung toàn khu vực.',
-        'xóa bỏ hoàn toàn chế độ phong kiến quân chủ chuyên chế.',
-        'lật đổ các chế độ độc tài thân Mỹ, giành độc lập dân tộc.'],
-      ['Nội dung nào sau đây phản ánh đúng thành tựu của các nước trong khu vực Mỹ La-tinh sau khi hoàn thành cách mạng dân tộc, dân chủ?',
-        'Thành lập được tổ chức liên kết khu vực lớn nhất thế giới về chính trị và quân sự.',
-        'Thoát khỏi tình trạng nghèo đói, vươn lên trở thành các nước công nghiệp mới.',
-        'Củng cố độc lập dân tộc, nền chính trị được dân chủ hóa, kinh tế được cải cách.',
-        'Xóa bỏ sự chênh lệch giàu nghèo và tình trạng tham nhũng trong bộ máy nhà nước.']
-    ],
-    tf: [
-      {
-        title: 'Đọc thông tin trong bảng sau:',
-        table: [
-          ['Thời gian', 'Tóm tắt tình hình chính trị các nước Tây Âu'],
-          ['Giai đoạn 1945-1950', [
-            '- Củng cố tăng cường chính quyền của giai cấp tư sản.',
-            '- Liên minh chặt chẽ với Mỹ, tham gia khối NATO.',
-            '- Khôi phục sự thống trị tại các thuộc địa.'
-          ]],
-          ['Giai đoạn 1950 - 1973', [
-            '- Tiếp tục liên minh chặt chẽ với Mỹ (tiêu biểu là Anh)',
-            '- Tìm cách giảm bớt sự lệ thuộc vào Mỹ (tiêu biểu là Pháp)'
-          ]],
-          ['Giai đoạn 1973 - 1991', [
-            'Thúc đẩy liên kết chính trị, đặt nền móng cho quá trình nhất thể hóa Tây Âu với thỏa thuận về việc thành lập Liên minh châu Âu – EU (1991).'
-          ]]
-        ],
-        source: '(Trích bảng tóm tắt tình hình chính trị, kinh tế các nước Tây Âu (1945 - 1991) Lịch sử và Địa lí 9, Nghiêm Đình Vỳ (Tổng Chủ biên cấp THCS phần Lịch sử) NXB Giáo dục Việt Nam, tr.51)',
-        items: {
-          A: 'Giai đoạn 1945 – 1950, các nước Tây Âu liên minh chặt chẽ với Mỹ và tham gia khối NATO.',
-          B: 'Giai đoạn 1945 – 1950, các nước Tây Âu chủ động trao trả độc lập cho toàn bộ thuộc địa.',
-          C: 'Giai đoạn 1950 – 1973, chính sách đối ngoại của các nước Tây Âu có sự phân hóa trong quan hệ với Mỹ.',
-          D: 'Tiến trình liên kết chính trị ở Tây Âu (1973 – 1991) đi ngược lại xu thế phát triển chung của thế giới.',
-          E: 'Từ năm 1945 đến năm 1991, Tây Âu chuyển biến từ chỗ phụ thuộc Mỹ sang từng bước tự chủ và tăng cường liên kết khu vực.',
-          G: 'Trong thế giới đa cực hiện nay, bài học từ Tây Âu gợi mở cho các nước đang phát triển cần kết hợp giữa độc lập, tự chủ với liên kết khu vực.',
-          H: 'Giai đoạn 1973 – 1991, các nước Tây Âu đẩy mạnh liên kết chính trị và đạt thỏa thuận thành lập Liên minh châu Âu (1991).',
-          I: 'Việc thúc đẩy nhất thể hóa Tây Âu (1973 – 1991) xuất phát từ nhu cầu hợp tác nhằm đối đầu trực tiếp với Mỹ.'
-        }
-      },
-      {
-        title: 'Đọc tư liệu sau:',
-        text: '“Dưới sự lãnh đạo của Phi-đen Cát-xtơ-rô, cách mạng Cu-ba đi từ cuộc tiến công pháo đài Môn-ca-đa thất bại (7 – 1953) đến lập căn cứ địa (11 – 1956) và tổng công kích giải phóng La Ha-ba-na (1 – 1 – 1959), lật đổ chế độ độc tài Ba-ti-xta do Mĩ trợ giúp, thành lập nước Cộng hoà Cu-ba. Từ năm 1961, vượt qua sự bao vây cấm vận của Mĩ, Cu-ba xây dựng chủ nghĩa xã hội, xoá bỏ kinh tế độc canh lạc hậu và đưa giáo dục, y tế dẫn đầu khu vực Mĩ La-tinh.”',
-        source: '(Nguyễn Anh Thái (Chủ biên), Lịch sử thế giới hiện đại, NXB Giáo dục, Hà Nội, 2006, tr. 431 – 435)',
-        items: {
-          A: 'Phi-đen Cát-xtơ-rô là người lãnh đạo cách mạng Cu-ba, lật đổ chế độ độc tài Ba-ti-xta.',
-          B: 'Chế độ độc tài Ba-ti-xta ở Cu-ba vốn được thực dân Tây Ban Nha dựng lên và trực tiếp trợ giúp.',
-          C: 'Ngày 1 – 1 – 1959, nghĩa quân giải phóng La Ha-ba-na, thành lập nước Cộng hoà Cu-ba.',
-          D: 'Từ năm 1961, Cu-ba tiếp tục duy trì kinh tế độc canh để tập trung phát triển giáo dục và y tế.',
-          E: 'Cách mạng Cu-ba bùng nổ bắt nguồn từ mâu thuẫn gay gắt giữa nhân dân với chế độ độc tài Ba-ti-xta thân Mỹ.',
-          G: 'Thắng lợi của cách mạng Cu-ba khẳng định sức mạnh đại đoàn kết toàn dân dưới đường lối đấu tranh đúng đắn.',
-          H: 'Thực tiễn ở Cu-ba cho thấy chỉ cần dựa vào viện trợ bên ngoài là đủ vượt qua cấm vận mà không cần nội lực.'
-        }
-      }
-    ],
-    short: []
-  },
-  dia: {
-    name: 'Địa lí',
-    mc: [
-      ['Ngành công nghiệp có hàm lượng công nghệ cao, áp dụng nhiều công nghệ hiện đại vào sản xuất là ngành',
-        'khai thác khoáng sản và cơ khí.',
-        'sản xuất, chế biến thực phẩm.',
-        'sản xuất điện và luyện kim.',
-        'sản xuất sản phẩm điện tử, máy vi tính.'],
-      ['Khai thác than chủ yếu ở tỉnh',
-        'Quảng Ninh.', 'Thái Nguyên.', 'Bắc Ninh.', 'Lạng Sơn.'],
-      ['Nước ta phát triển công nghiệp nhiệt điện dựa vào',
-        'dầu mỏ.', 'khí tự nhiên và than đá.', 'điện gió.', 'điện năng lượng mặt trời.'],
-      ['Điện gió và điện mặt trời phát triển mạnh nhất ở vùng',
-        'Bắc Trung Bộ và Đồng bằng sông Cửu Long',
-        'Trung du và miền núi phía Bắc.',
-        'Duyên hải Nam Trung Bộ và Tây Nguyên.',
-        'Đồng bằng sông Hồng và Bắc Trung Bộ.'],
-      ['Nhân tố tạo tiền đề cho việc phát triển các ngành dịch vụ là',
-        'vị trí địa lí.', 'chính sách.', 'vốn và khoa học- công nghệ.', 'điều kiện tự nhiên.'],
-      ['Ảnh hưởng quyết định nhất đến sự phát triển ngành dịch vụ là',
-        'dân cư và nguồn lao động.', 'cơ sở hạ tầng.', 'vốn và khoa học-công nghệ.', 'trình độ phát triển kinh tế.'],
-      ['Ở nước ta hiện nay ngành bưu chính có vai trò',
-        'làm thay đổi giá trị của sản phẩm.',
-        'vận chuyển tin tức nhanh chóng, kịp thời.',
-        'vận chuyển thư, bưu kiện và hàng hóa.',
-        'thúc đẩy phát triển kinh tế.'],
-      ['Ngành viễn thông hiện nay ở nước ta',
-        'tập trung vào chuyển đổi số.',
-        'đảm nhận vận chuyển thư.',
-        'rút ngắn thời gian di chuyển giữa các vùng.',
-        'chủ yếu vận chuyển hàng hóa.'],
-      ['Các trạm trung chuyển internet quốc gia của Việt Nam được đặt tại',
-        'Hà Nội và Cần Thơ.',
-        'Hà Nội, Đà Nẵng và Thành phố Hồ Chí Minh.',
-        'Đà Nẵng và Khánh Hòa.',
-        'Hà Nội và Thành phố Hồ Chí Minh.'],
-      ['Các dịch vụ bưu chính viễn thông hiện đại nước ta tập trung chủ yếu nhất ở',
-        'miền núi, hải đảo.', 'các đô thị.', 'những vùng biên giới.', 'khu vực nông thôn.'],
-      ['Tuyến đường bộ quốc lộ 1 của Việt Nam bắt đầu và kết thúc ở tỉnh nào?',
-        'Cao Bằng – Cà Mau.', 'Lạng Sơn – Cà Mau.', 'Tuyên Quang – Vĩnh Long.', 'Lạng Sơn – Vĩnh Long.'],
-      ['Cảng biển nào sau đây thuộc loại cảng biển đặc biệt của nước ta?',
-        'Hải Phòng.', 'Quảng Ninh.', 'Thanh Hóa.', 'Nghệ An.']
-    ],
-    tf: [
-      {
-        title: 'Đọc đoạn thông tin sau:',
-        text: 'Trung du và miền núi phía Bắc có thế mạnh về chăn nuôi gia súc. Số lượng trâu và lợn của vùng lớn nhất cả nước (chiếm hơn 55% tổng số trâu và khoảng 22% tổng số lợn cả nước năm 2024). Số lượng bò có xu hướng tăng qua các năm, đứng thứ hai cả nước (chiếm hơn 19% tổng số bò cả nước năm 2024). Bò sữa được chú trọng phát triển ở Sơn La, Phú Thọ,…Chăn nuôi đang phát triển theo hình thức trang trại, ứng dụng công nghệ cao vào sản xuất, đặc biệt trong chăn nuôi lợn, bò.',
-        source: '(Lịch sử và Địa lí 9, Đào Ngọc Hùng (Tổng Chủ biên phần Địa lí) NXB Giáo dục Việt Nam, dòng 1-6, tr.163)',
-        items: {
-          A: 'Năm 2024, Trung du và miền núi phía Bắc là vùng có số lượng trâu, bò, lợn dẫn đầu cả nước.',
-          B: 'Năm 2024, tỉ trọng đàn trâu của vùng Trung du và miền núi phía Bắc chiếm hơn một nửa tổng số trâu cả nước.',
-          C: 'Tỉ trọng đàn bò của vùng Trung du và miền núi phía Bắc chiếm hơn 19% tổng số bò cả nước năm 2024.',
-          D: 'Bò sữa ở vùng Trung du và miền núi phía Bắc được chú trọng phát triển ở Cao Bằng, Lạng Sơn.',
-          E: 'Điều kiện tự nhiên của vùng Trung du và miền núi phía Bắc tạo không gian chăn thả và nguồn thức ăn dồi dào cho trâu, bò.',
-          G: 'Khả năng chịu rét giỏi giúp đàn trâu thích nghi với khí hậu mùa đông lạnh và phát triển mạnh nhất cả nước ở vùng Trung du và miền núi phía Bắc.',
-          H: 'Phát triển chăn nuôi theo hình thức trang trại và ứng dụng công nghệ cao là giải pháp quan trọng nhất để giải quyết tình trạng thiếu hụt thức ăn tự nhiên vào mùa đông ở vùng.',
-          I: 'Cơ cấu đàn gia súc của vùng hiện nay đang chuyển dịch theo hướng giảm dần chăn nuôi hộ gia đình nhỏ lẻ và tập trung hoàn toàn vào chăn nuôi bò sữa để xuất khẩu.'
-        }
-      }
-    ],
-    short: [
-      ['Năm 1999, số dân thành thị của vùng Đồng bằng sông Hồng là 3,3 triệu người, đến năm 2024 là 9,4 triệu người. Cho biết từ năm 1999 đến năm 2024, số dân thành thị của vùng tăng thêm bao nhiêu triệu người? (làm tròn kết quả đến số thập phân thứ nhất)',
-        'triệu người', '9,4 − 3,3 = 6,1 triệu người.'],
-      ['Năm 2009, số dân thành thị của vùng Đồng bằng sông Hồng là 5,7 triệu người, đến năm 2019 là 8,0 triệu người. Cho biết từ năm 2009 đến năm 2019, số dân thành thị của vùng tăng thêm bao nhiêu triệu người? (làm tròn kết quả đến số thập phân thứ nhất)',
-        'triệu người', '8,0 − 5,7 = 2,3 triệu người.'],
-      ['Năm 2015, sản lượng ngô của vùng Trung du và miền núi phía Bắc là 1,9 triệu tấn, năm 2020 là 1,7 triệu tấn. Cho biết sản lượng ngô trung bình của hai năm 2015 và 2020 đạt bao nhiêu triệu tấn? (làm tròn kết quả đến số thập phân thứ nhất)',
-        'triệu tấn', '(1,9 + 1,7) ÷ 2 = 1,8 triệu tấn.'],
-      ['Năm 2024, sản lượng thủy sản của vùng Đồng bằng sông Hồng là 1 350,4 nghìn tấn, trong đó nuôi trồng là 976,0 nghìn tấn. Hãy tính tỉ trọng sản lượng khai thác thủy sản của vùng? (đơn vị: %, làm tròn kết quả đến số thập phân thứ nhất)',
-        '%', 'Sản lượng khai thác là 1 350,4 − 976,0 = 374,4 nghìn tấn. Tỉ trọng là 374,4 ÷ 1 350,4 × 100 ≈ 27,7%.'],
-      ['Năm 2010 vùng Trung du và miền núi phía Bắc có sản lượng lúa là 2,8 triệu tấn, ngô là 1,6 triệu tấn. Năm 2020 vùng có sản lượng lúa là 3,1 triệu tấn, ngô là 1,7 triệu tấn. Cho biết tổng sản lượng cả lúa và ngô năm 2020 nhiều hơn năm 2010 bao nhiêu triệu tấn? (làm tròn kết quả đến số thập phân thứ nhất)',
-        'triệu tấn', '(3,1 + 1,7) − (2,8 + 1,6) = 4,8 − 4,4 = 0,4 triệu tấn.'],
-      ['Năm 2021, vùng Trung du và miền núi phía Bắc có tổng diện tích trồng cây công nghiệp lâu năm là 149,2 nghìn ha, trong đó cây chè là 99,1 nghìn ha. Hãy tính tỉ trọng diện tích trồng chè của vùng? (đơn vị: %, làm tròn kết quả đến số thập phân thứ nhất)',
-        '%', '99,1 ÷ 149,2 × 100 ≈ 66,4%.']
-    ]
-  }
-};
+// V5 · Đề được nạp theo môn sau khi kiểm tra tài khoản và lớp.
+const KEYS={}, SUBJECTS={su:{name:'Lịch sử'},dia:{name:'Địa lí'},tin:{name:'Tin học'}};
+const META={su:[12,2,0,27],dia:[12,1,6,26],tin:[24,8,0,56],gop:[0,0,0,53]};
+const CLASS_LIST=['9D1','9D2','9D3','9D4'];
+function classCode(value){return CLASS_LIST.includes(value)?value:''}
 
-// Lần lượt là 12 câu một lựa chọn, các ý theo đúng ký hiệu in trên giấy và sáu kết quả số.
-const KEYS = {
-  su: {
-    mc: 'ABCDACBDAADC',
-    tf: {13: {A:'Đ', B:'S', C:'Đ', D:'S', E:'Đ', G:'Đ', H:'Đ', I:'S'},
-         14: {A:'Đ', B:'S', C:'Đ', D:'S', E:'Đ', G:'Đ', H:'S'}},
-    short: {}
-  },
-  dia: {
-    mc: 'DABCDDCABBBA',
-    tf: {13: {A:'S', B:'Đ', C:'Đ', D:'S', E:'Đ', G:'Đ', H:'S', I:'S'}},
-    short: {14:6.1, 15:2.3, 16:1.8, 17:27.7, 18:0.4, 19:66.4}
-  }
-};
+const computerArt=`<svg viewBox="0 0 912 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x2=".1" y2="1"><stop stop-color="#525ab9"/><stop offset=".32" stop-color="#ad7bce"/><stop offset=".57" stop-color="#fb9a9b"/><stop offset=".72" stop-color="#ffcb8b"/><stop offset="1" stop-color="#f28b73"/></linearGradient>
+    <linearGradient id="desk" x2=".45" y2="1"><stop stop-color="#ffc784"/><stop offset=".36" stop-color="#f08974"/><stop offset="1" stop-color="#853f7e"/></linearGradient>
+    <linearGradient id="lcd" x2=".75" y2=".75"><stop stop-color="#184576"/><stop offset=".56" stop-color="#2c326b"/><stop offset="1" stop-color="#1d1b47"/></linearGradient>
+    <linearGradient id="shell"><stop stop-color="#ffb880"/><stop offset=".2" stop-color="#f5cece"/><stop offset=".5" stop-color="#bbabdf"/><stop offset="1" stop-color="#817cc9"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ffeab2" stop-opacity=".9"/><stop offset="1" stop-color="#ffad6a" stop-opacity="0"/></radialGradient>
+    <pattern id="windows" width="22" height="18" patternUnits="userSpaceOnUse"><path fill="#ffdd9e" d="M1 3h6v4H1zm11 8h5v4h-5z"/></pattern>
+    <pattern id="keys" width="15" height="8" patternUnits="userSpaceOnUse"><rect x="2" y="1" width="11" height="5" rx="1" fill="#322969"/></pattern>
+    <pattern id="grain" width="127" height="127" patternUnits="userSpaceOnUse"><filter id="dust"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter><rect width="127" height="127" filter="url(#dust)" opacity=".22"/></pattern>
+    <path id="leaf" d="M0 0Q-26-42-13-77Q9-65 0 0" fill="#325478"/>
+    <path id="bldgs" d="M0 229V134h23v-23h29v48h13v-29h12v-12h13v54h13v-12h17v-14h18v-7h42v33h9v-21h15v-17h14v25h9v30h18v-18h18v-31h10v-19h25v43h18v-11h19v-11h47v86Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h912v300H0z"/>
+  <circle cx="235" cy="140" r="218" fill="url(#glow)"/><circle cx="235" cy="140" r="51" fill="#ffeeba"/>
+  <path fill="#ffe5b1" opacity=".72" d="M103 97h190l-65-3q-14-16-37-3Zm225-55H197l43-3q32-17 50-2ZM680 87h211l-31-5q-27-24-52-8-28-9-52 7ZM540 19h150l-42-3q-11-13-30-2ZM0 133h281l-86-3q-27-15-47-4l-36-1q-18-29-42-6L0 126Z"/>
+  <g fill="#ffecb8"><path d="m753 29 3 9 9 3-9 2-3 10-2-10-10-2 10-3ZM297 12l2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/><circle cx="170" cy="30" r="2"/><circle cx="794" cy="60" r="3"/><circle cx="695" cy="61" r="2"/></g>
+  <g fill="#9760a3"><use href="#bldgs"/><use href="#bldgs" transform="translate(912 -21) scale(-1 1.14)"/></g>
+  <g fill="#555194"><use href="#bldgs" transform="translate(0 49) scale(1.15 .86)"/><use href="#bldgs" transform="translate(912 30) scale(-1 .9)"/></g>
+  <g fill="url(#windows)" opacity=".7"><use href="#bldgs" transform="translate(0 49) scale(1.15 .86)"/><use href="#bldgs" transform="translate(912 30) scale(-1 .9)"/></g>
+  <path fill="#2c295d" d="M0 0h24v220h865V0h23v239H0zM160 0h13v233h-13zM718 0h13v233h-13z"/>
+  <path stroke="#ed968e" stroke-width="3" d="M173 0v215M718 0v215M30 211h868"/>
+  <path fill="url(#desk)" d="M0 228h912v72H0z"/><path d="M0 230h912M15 250l222-4m594-6h81M66 275l170-12" stroke="#ffcc8d" stroke-width="4"/>
+  <ellipse cx="442" cy="274" rx="300" ry="15" fill="#422756" opacity=".6"/>
+  <g transform="translate(269 32)">
+    <rect x="6" y="-3" rx="17" width="373" height="211" fill="#f4bea8"/><rect rx="16" width="373" height="212" fill="#181841"/>
+    <rect x="12" y="12" width="349" height="189" fill="url(#lcd)" rx="7"/>
+    <path d="M12 35h349v1H12zm52 0v166h1V35" fill="#666da9"/>
+    <circle cx="26" cy="24" r="4" fill="#f57484"/><circle cx="40" cy="24" r="4" fill="#f8c94e"/><circle cx="54" cy="24" r="4" fill="#52cabb"/>
+    <path stroke="#756ab5" stroke-width="7" d="M24 53h27M24 68h17M24 83h27M24 99h20M24 114h22M24 129h14M24 145h28M24 161h19M24 177h22"/>
+    <g stroke-width="6" stroke-linecap="round" fill="none">
+      <path stroke="#f188ba" d="M81 54h29M103 86h45M127 119h28M81 169h35"/>
+      <path stroke="#66e2e3" d="M122 54h39M95 70h32M117 102h51M165 119h15M95 152h46M81 185h13"/>
+      <path stroke="#ffc678" d="M139 70h41M160 86h37M117 136h46M152 152h42M130 169h24"/>
+      <path stroke="#51639f" d="M225 54h102M214 169h82M239 185h80"/>
+      <path stroke="#5ee9e6" stroke-linejoin="round" stroke-width="11" d="m245 89-28 23 28 22m54-45 28 23-28 22"/>
+      <path stroke="#fff4e9" stroke-width="10" d="m283 77-23 68"/>
+    </g>
+    <path fill="url(#shell)" d="M0 210h373l43 27H-41z"/><path fill="#302664" d="M-41 237h457l-8 6H-34Z"/>
+    <path fill="url(#keys)" d="M20 213h336l18 14H0Z"/><path fill="#8279b8" d="M141 228h88l7 7H134Z"/>
+  </g>
+  <g transform="translate(39 213)">
+    <path stroke="#1e2b56" stroke-width="5" fill="none" d="M57 9Q66-55 55-104M59 10Q46-48 10-73M63 0Q60-47 111-70M60 1Q69-19 130-16"/>
+    <use href="#leaf" transform="translate(60 -56) rotate(8)"/><use href="#leaf" transform="translate(37 -29) rotate(-37)"/><use href="#leaf" transform="translate(74 -35) rotate(48)"/><use href="#leaf" transform="translate(77 -8) rotate(83)"/>
+    <path fill="#0f868d" d="M61 0Q10 9-16-47 41-53 61 0m8-15q-8-66 27-95 13 59-27 95M38-56Q-4-67 4-110q41 6 34 54"/>
+    <path fill="#221c50" d="M20-5h80l-9 53q-28 10-62 0Z"/><path fill="#de776e" d="M27 2h69l-6 41q-22 5-48 0Z"/><path fill="#ffcb89" d="M63 3h33l-6 40-20 3Z"/>
+  </g>
+  <g transform="translate(786 220) rotate(4)">
+    <path fill="#232053" d="M-50-17h199v67H-50z"/><path fill="#ffde9c" d="M-38-12H92v20H-38zm-5 29h130v21H-43z"/>
+    <path stroke="#dc654e" stroke-width="5" d="M-57 14H88M-55 41H89"/><path stroke="#4e93c9" stroke-width="5" d="M-41-14H95M-42 9H94"/>
+    <path d="M-49-51H72v34H-49z" fill="#533d85"/><path fill="#e8ae7f" d="M-38-46h95v20h-95Z"/>
+  </g>
+  <g transform="translate(677 190)">
+    <path d="M60 9h10c35 0 26 40-12 38" fill="none" stroke="#faad69" stroke-width="11"/>
+    <path d="M2 0h65l-4 55c-1 12-55 11-57 0Z" fill="#ffb970"/><path d="m33 3 34-3-4 55q0 9-41 8 26-13 11-60" fill="#de6960"/>
+    <ellipse cx="34" cy="0" rx="32" ry="6" fill="#392153" stroke="#ffdfae" stroke-width="4"/>
+    <path d="M22-13c-14-15 16-23 0-38m22 39c-16-20 16-26 0-52" stroke="#ffe7c4" stroke-width="5" opacity=".75" fill="none"/>
+  </g>
+  <path fill="#211d47" d="m140 287 124-7 14-6-19-2-118 8Z"/><path d="m143 280 113-8" stroke="#65d2d1" stroke-width="5"/>
+  <path fill="url(#grain)" d="M0 0h912v300H0Z"/>
+</svg>`;
+
 function combinedMap(su,dia){
   const out={};
   for(const [s,values] of Object.entries({su,dia})){
@@ -855,7 +829,7 @@ function keyMap(subject) {
   }
   return Object.assign(out, short);
 }
-function partScore(s,n){return Math.round(500*n/Object.keys(keyMap(s)).length)/100}
+function partScore(s,n){return Math.round(500*n/META[s][3])/100}
 function combinedScore(su,dia){
   return Math.round(100*(partScore('su',su)+partScore('dia',dia)))/100;
 }
@@ -881,7 +855,7 @@ function accountName(value) {
   if(key==='khách'||key==='khach')return null;
   return {name,key};
 }
-const nameHint='Dùng tối đa 24 ký tự gồm chữ, số, khoảng trắng, dấu chấm, gạch ngang hoặc gạch dưới. Tên Khách dành cho người chưa đăng nhập.';
+const nameHint='Dùng tối đa 24 ký tự gồm chữ, số, khoảng trắng, dấu chấm, gạch ngang hoặc gạch dưới.';
 
 
 
@@ -890,11 +864,14 @@ const $ = (sel,el=document) => el.querySelector(sel);
 const main = $('#main'), topBar = $('#top'), modal = $('#modal');
 const API = BXH_API.trim().replace(/\/+$/, '');
 const NS = 'sudia9.v1.' + location.pathname.replace(/\/index\.html$/,'/') + '.';
-const ABC = 'ABCD', subjects = ['su','dia'], modes=[...subjects,'gop'];
+const ABC = 'ABCD', subjects = ['su','dia'], singles=[...subjects,'tin'], modes=[...singles,'gop'];
 const kinds = {mc:'Nhiều lựa chọn',tf:'Đúng / Sai',short:'Trả lời ngắn'};
 const txt = s => String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const svg = (d,w=20) => `<svg aria-hidden="true" class="ico" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const icons = {
+ tin:'M2 4h20v13H2zM12 17v4m-5 0h10M9 8l-3 2.5L9 13m6-5 3 2.5-3 2.5',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 3a4 4 0 0 1 0 8m2 4a4 4 0 0 1 3 4v2',
  book:'M12 6v15M2 4q5-2 10 2 5-4 10-2v15q-5-2-10 2-5-4-10-2Z',
  trophy:'M6 3h12v6a6 6 0 0 1-12 0ZM5.8 5H2v1q0 6 5.5 6m10.7-7H22v1q0 6-5.5 6M12 15v4m-5 2h10m-8 0 1-2h4l1 2',
  user:'M5 21v-1a7 5 0 0 1 14 0v1M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
@@ -972,10 +949,10 @@ function confirmBox(title,body,ok,run,cancel='Hủy',alt=null) {
   $('#cancel').onclick=()=>{modal.close();if(alt)alt()};
 }
 const prefs = {shuffle:true, options:false, theme:'day',name:'',...get('prefs',{})};
-delete prefs.name;
+delete prefs.name;delete prefs.guest;
 put('prefs',prefs);
 document.documentElement.dataset.theme=prefs.theme;
-let screen='home', sub=get('last','su'), scope=API?'class':'local', attempt, lastResult, onlyMissed=false, boardReq=0;
+let screen='home', sub=get('last','su'), attempt, lastResult, onlyMissed=false, boardReq=0;
 if(!modes.includes(sub)) sub='su';
 const label=(s)=>s==='gop'?'Đề gộp':SUBJECTS[s].name;
 const nameKey=name=>cleanName(name).toLocaleLowerCase('vi');
@@ -985,7 +962,7 @@ const avatar=name=>`<span class="avatar">${name?txt(name[0].toLocaleUpperCase('v
 function navbar() {
   topBar.className='wrap';
   const night=prefs.theme==='night';
-  topBar.innerHTML=`<button class="logo" data-act="home" aria-label="Sử Địa 9, về trang luyện đề">${symbol}<span>Sử Địa <b>9</b></span></button>
+  topBar.innerHTML=`<button class="logo" data-act="home" aria-label="Ôn tập 9, về trang luyện đề">${symbol}<span>Ôn tập <b>9</b></span></button>
   <nav aria-label="Điều hướng chính">
     <button data-act="home" class="${screen!=='board'?'active':''}">${i('book',19)}Luyện đề</button>
     <button data-act="board" aria-label="Bảng xếp hạng" class="${screen==='board'?'active':''}">${i('trophy',19)}<span class="wide">Bảng xếp hạng</span><span class="narrow">Top 10</span></button>
@@ -997,12 +974,12 @@ function navbar() {
 }
 const toggle=(k,caption)=>`<button role="switch" class="switch" aria-checked="${!!prefs[k]}" data-act="switch" data-id="${k}">${caption}<span class="track"></span></button>`;
 function card(s) {
-  const b=SUBJECTS[s], count=b.mc.length+b.tf.length+b.short.length, saved=loadAttempt(s);
+  const b=SUBJECTS[s], [mc,tf,short]=META[s], count=mc+tf+short, saved=loadAttempt(s);
   return `<article class="card panel ${s}">
-    <div class="art"><span class="count cluster">${i('sheets',16)}${count} câu</span></div>
+    <div class="art">${s==='tin'?computerArt:''}<span class="count cluster">${i('sheets',16)}${count} câu</span></div>
     <div class="card-body">
       <div class="cluster card-title">${i(s,28)}<h2>${b.name}</h2></div>
-      <div class="types"><span>12 trắc nghiệm</span><span>${b.tf.length} đúng/sai</span>${b.short.length?`<span>${b.short.length} trả lời ngắn</span>`:''}</div>
+      <div class="types"><span>${mc} trắc nghiệm</span><span>${tf} đúng/sai</span>${short?`<span>${short} trả lời ngắn</span>`:''}</div>
       <div class="start-row">
         <button class="btn solid" data-act="start" data-id="${s}" aria-label="${saved?'Tiếp tục':'Bắt đầu'} làm bài ${b.name}">${i('play',19)}${saved?`Tiếp tục · ${progress(saved).done}/${count}`:'Bắt đầu làm bài'}</button>
         ${saved?`<button class="btn refresh" data-act="replace" data-id="${s}" title="Làm đề mới" aria-label="Bỏ bài dở, làm đề mới môn ${b.name}">Đề mới</button>`:''}
@@ -1021,20 +998,39 @@ function combinedCard(){
     </div></article>`;
 }
 function home(onlyBoard=false) {
-  screen=onlyBoard?'board':'home';attempt=null;topBar.className='wrap'; main.className='wrap';
-  document.title='Sử Địa 9 · '+(onlyBoard?'Bảng xếp hạng':'Luyện đề');
+  loadingPaper++;screen=onlyBoard?'board':'home';attempt=null;topBar.className='wrap'; main.className='wrap';
+  document.title='Ôn tập 9 · '+(onlyBoard?'Bảng xếp hạng':'Luyện đề');
   navbar();
   main.innerHTML=`${onlyBoard ? `<div class="row"><h1>Bảng xếp hạng</h1><button class="link" data-act="home">${i('book',18)} Luyện đề</button></div>` :
-   `<div class="row heading"><h1>Chọn đề <span class="under">ôn tập${underline}</span></h1>
+   `<section class="welcome" aria-labelledby="welcome-title">
+      <div>
+        <p id="welcome-title">Chào các bạn!</p>
+        <p>Mình là <strong>Tuấn Phong, lớp 9D1</strong>. Mình làm trang web này để giúp mọi người ôn thi. <strong>Chúc mọi người thi tốt!</strong></p>
+        <p class="special-wish">Và chúc con bò đặc biệt của mình thi tốt nhé! <span aria-hidden="true">🐮</span></p>
+      </div>
+      <svg class="welcome-plane" viewBox="0 0 150 82" aria-hidden="true" focusable="false">
+        <path d="M2 64c17-3 42-6 46-21 5-18-19-14-16 2 3 19 40 26 59 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+        <g stroke="#086f65" stroke-width="2.1" stroke-linejoin="round">
+          <path fill="#fffefa" d="m67 28 72-20-22 57-16-18-14 8 3-18Z"/>
+          <path fill="#8edfd0" d="m90 37 49-29-38 39-14 8Z"/>
+          <path fill="#2dafa3" d="m87 55 10-13 4 5Z"/>
+          <path fill="#e5fffa" d="m97 42 42-34-22 57Z"/>
+        </g>
+        <path fill="#ffad32" d="m56 7 3 8 8 3-8 3-3 8-3-8-8-3 8-3zm78 39 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+        <circle cx="79" cy="70" r="3.5" fill="#ffad32"/>
+      </svg>
+    </section>
+    <div class="row heading"><h1>Chọn đề <span class="under">ôn tập${underline}</span></h1>
      <div class="cluster switches">${toggle('shuffle','Xáo câu hỏi') }${toggle('options','Đảo đáp án')}</div></div>
-     <section class="subjects" aria-label="Hai môn ôn tập">${subjects.map(card).join('')}</section>${combinedCard()}`}
+     <div class="intro-note cluster">${i(member?.className?'trophy':'lock',16)}<span>${member?.className?'Lớp '+member.className+' · ':member?'Chọn lớp trước khi làm bài. ':'Đăng nhập để làm bài. '}Khi nộp bài, điểm tự động gửi lên Top 10 công khai.</span></div>
+     <section class="subjects"  aria-label="Ba môn ôn tập">${singles.map(card).join('')}</section>${combinedCard()}`}
     <section class="panel board ${onlyBoard?'solo':''}" id="board" aria-label="Bảng xếp hạng"></section>
-    <div class="cluster note home-note">${i('info',16)}${volatile?'Trình duyệt đang chặn lưu dữ liệu. Điểm chỉ có trong phiên này.':'Mỗi đề chấm theo thang 10. Trong đề gộp, mỗi môn chiếm 5 điểm.'}</div>`;
+    <div class="cluster note home-note">${i('info',16)}${volatile?'Trình duyệt chặn lưu bài đang làm trên máy.':'Điểm tính theo thang 10. Đề gộp gồm 5 điểm Lịch sử và 5 điểm Địa lí.'}</div>`;
   paintBoard();startPage();
 }
 
 
-// Tài khoản của trang ôn tập. Chỉ giữ mã phiên ngắn hạn trong thẻ hiện tại.
+
 let member=null;
 const sessionKey=NS+'login';
 const passwordEyes={
@@ -1047,13 +1043,14 @@ const draftSlot=s=>'draft.'+s+(member?'.user.'+member.key:'');
 const profileName=()=>member?.name||'Khách';
 function accountButtons(){
   if(!API)return '';
-  if(member)return `<button class="profile signed" data-act="profile" aria-label="Tài khoản ${txt(member.name)}">
+  if(member)return `${member.admin?'<button class="admin-shortcut" data-act="admin" title="Quản lý tài khoản">'+svg('<path d="M12 2 3.5 5v6c0 5.5 4.3 9.2 8.5 11 4.2-1.8 8.5-5.5 8.5-11V5L12 2ZM8.5 12l2.4 2.4 4.8-5.1"/>',17)+'Quản trị viên</button>':''}
+    <button class="profile signed" data-act="profile" aria-label="Tài khoản ${txt(member.name)}">
     ${avatar(member.name)}<span class="label">${txt(member.name)}</span>${svg('<path d="m6 9 6 6 6-6"/>',15)}</button>`;
   return `<button class="link sign-in" data-act="profile">${i('user',17)}Đăng nhập</button>
     <button class="btn sm solid sign-up" data-act="join">Đăng ký</button>`;
 }
 function setMember(data){
-  member=data?{name:data.name,key:accountName(data.name).key,ticket:data.ticket}:null;
+  member=data?{name:data.name,key:accountName(data.name).key,ticket:data.ticket,className:classCode(data.className),admin:data.admin===true}:null;
   try{
     if(member)sessionStorage.setItem(sessionKey,member.ticket);
     else sessionStorage.removeItem(sessionKey);
@@ -1068,7 +1065,7 @@ async function authCall(op,body){
       headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(body),cache:'no-store',signal:ctrl.signal});
     const data=await response.json();
     if(!response.ok)throw Object.assign(Error(data.error||'Chưa kết nối được tài khoản.'),{status:response.status});
-    if(op!=='logout'&&(!accountName(data.name)||(op!=='me'&&(!data.ticket||!/^[0-9a-f]{64}$/.test(data.ticket)))))throw Error();
+    if(['login','me','join'].includes(op)&&(!accountName(data.name)||(op!=='me'&&(!data.ticket||!/^[0-9a-f]{64}$/.test(data.ticket)))))throw Error();
     return data;
   }catch(e){
     if(e.status)throw e;
@@ -1084,7 +1081,7 @@ async function restoreAccount(){
     setMember({...data,ticket});
   }catch(e){
     if(e.status===401){setMember(null);toast('Phiên đã hết hạn. Bạn có thể đăng nhập lại.')}
-    else toast('Chưa kết nối được tài khoản. Bạn có thể làm bài với tư cách khách.');
+    else toast('Chưa kết nối được tài khoản. Kiểm tra mạng và đăng nhập lại.');
   }
 }
 function passwordField(id,caption,mode){
@@ -1097,26 +1094,25 @@ function passwordField(id,caption,mode){
 function dialogAuth(mode='login',next=null,start='',message=''){
   if(member){showProfile();return}
   const join=mode==='join',title=join?'Tạo tài khoản':'Đăng nhập';
-  const hint=next==='post'?'Đăng nhập để đăng điểm vừa làm lên bảng chung.':
-    modes.includes(next)?'Bạn có thể đăng nhập để xếp hạng hoặc làm khách để tự ôn.':'Đăng nhập để đăng điểm lên Top 10 chung.';
+  const hint=next==='admin'?'Đăng nhập bằng tài khoản quản trị.':next==='post'?'Đăng nhập lại để gửi kết quả bài vừa làm.':'Bạn cần đăng nhập và có lớp để làm bài. Điểm tự gửi lên Top 10 khi nộp.';
   popup(title,`<form id="authForm" method="post" class="account-form" novalidate>
     <div class="tabs auth-tabs" role="group" aria-label="Tài khoản">
       <button type="button" data-tab="login" aria-pressed="${!join}">Đăng nhập</button>
       <button type="button" data-tab="join" aria-pressed="${join}">Đăng ký</button>
     </div>
-    <p class="note">${join?'Tên đăng nhập sẽ hiện trên Top 10 nếu bạn đăng điểm. Hãy chọn biệt danh riêng, tránh dùng thông tin cá nhân.':hint}</p>
+    <p class="note">${join?'Chọn biệt danh để hiển thị trên Top 10 công khai khi nộp bài. Chỉ bạn và quản trị viên xem được lớp.':hint}</p>
     <label class="field" for="loginName">Tên đăng nhập</label>
     <input id="loginName" name="username" type="text" required spellcheck="false" autocomplete="username" autocapitalize="none" autocorrect="off" maxlength="64" placeholder="${join?'Chọn tên chưa có người dùng':'Nhập tên của bạn'}" value="${txt(start)}">
+    ${join?classField:''}
     ${passwordField('loginPass','Mật khẩu',mode)}
     ${join?passwordField('confirmPass','Xác nhận mật khẩu',mode):''}
     <div class="warn" id="authWarning" role="alert">${txt(message)}</div>
     <button id="authSubmit" type="submit" class="btn solid full">${join?'Tạo tài khoản':'Đăng nhập'}</button>
-    ${modes.includes(next)?`<button type="button" class="link full guest-link" id="asGuest">Làm khách</button>`:''}
   </form>`);
   const form=$('#authForm'),username=$('#loginName'),pwd=$('#loginPass'),warn=$('#authWarning');
   const busy=value=>{
     form.setAttribute('aria-busy',String(value));
-    form.querySelectorAll('input,button').forEach(el=>el.disabled=value);
+    form.querySelectorAll('input,select,button').forEach(el=>el.disabled=value);
     $('#authSubmit',form).textContent=value?'Đang xử lý…':title;
     const close=$('[data-act=close]',modal);if(close)close.disabled=value;
   };
@@ -1129,12 +1125,9 @@ function dialogAuth(mode='login',next=null,start='',message=''){
     btn.setAttribute('aria-pressed',String(on));btn.setAttribute('aria-label',(on?'Ẩn ':'Hiện ')+(el.id==='confirmPass'?'xác nhận ':'')+'mật khẩu');
     btn.innerHTML=eyeIcon(on);
   });
-  if($('#asGuest'))$('#asGuest').onclick=()=>{
-    modal.close();prefs.guest=true;put('prefs',prefs);newAttempt(next);
-  };
   const issue=(input,text)=>{
     warn.textContent=text;input.setAttribute('aria-invalid','true');
-    input.focus();input.select();
+    input.focus();input.select?.();
   };
   form.oninput=e=>{warn.textContent='';e.target.removeAttribute('aria-invalid')};
   form.onsubmit=async e=>{
@@ -1142,46 +1135,145 @@ function dialogAuth(mode='login',next=null,start='',message=''){
     if(form.getAttribute('aria-busy')==='true')return;
     const parsed=accountName(username.value);
     if(!parsed)return issue(username,username.value.trim()?nameHint:'Hãy nhập tên đăng nhập.');
+    const group=join?classCode($('#className').value):'';
+    if(join&&!group)return issue($('#className'),'Bạn cần chọn lớp để tạo tài khoản.');
     if(pwd.value.length<8||!pwd.value.trim())return issue(pwd,'Mật khẩu phải có ít nhất 8 ký tự.');
     if(join&&pwd.value!==$('#confirmPass').value)return issue($('#confirmPass'),'Hai mật khẩu chưa khớp.');
     username.value=parsed.name;
     warn.textContent='';busy(true);
     try{
-      const data=await authCall(mode,{name:parsed.name,password:pwd.value});
+      const data=await authCall(mode,{name:parsed.name,password:pwd.value,...(join?{className:group}:{})});
       setMember(data);
     }catch(error){
       busy(false);issue(error.status===401?pwd:username,error.message);return;
     }
     busy(false);form.reset();modal.close();
     toast(join?'Đã tạo tài khoản '+member.name+'.':'Đã đăng nhập · '+member.name);
-    if(modes.includes(next)){begin(next);return}
-    if(next==='post'&&lastResult&&screen==='result'){
-      navbar();sendResult();return;
-    }
-    if(screen==='result')navbar();else home(screen==='board');
+    afterSignIn(next);
   };
 }
 modal.addEventListener('cancel',e=>{if($('#authForm[aria-busy=true]',modal))e.preventDefault()});
 modal.addEventListener('close',()=>{
   if(!modal.open)modal.replaceChildren();
 });
-function showProfile(){
-  if(!member){dialogAuth();return}
-  popup('Tài khoản của bạn',`<div class="login-user cluster">${avatar(member.name)}<b>${txt(member.name)}</b></div>
-    <p>Tên này thuộc tài khoản của bạn trên cả ba bảng xếp hạng. Mỗi đề giữ kết quả tốt nhất.</p>
-    <div class="actions"><button class="btn" id="logOut">Đăng xuất</button>
-    <button class="btn solid" id="toBoard">${i('trophy',18)} Top 10</button></div>`);
-  $('#toBoard').onclick=()=>{modal.close();scope='class';home(true)};
-  $('#logOut').onclick=async()=>{
-    const ticket=member.ticket;
-    modal.close();setMember(null);lastResult=null;home();
-    try{await authCall('logout',{ticket});toast('Đã đăng xuất.')}
-    catch{toast('Đã đăng xuất trên máy. Chưa thể đóng phiên trên máy chủ.')}
+
+const classOptions=CLASS_LIST.map(g=>`<option value="${g}">${g}</option>`).join('');
+const classField=`<label class="field" for="className">Lớp <span class="required">(bắt buộc)</span></label>
+<select required name="className" id="className"><option value="" selected disabled>Chọn lớp của bạn</option>${classOptions}</select>
+<p class="locked">${i('lock',15)}Chỉ chọn một lần. Bạn không thể đổi lớp sau khi lưu.</p>`;
+function afterSignIn(next){
+  if(!member)return;
+  if(!member.className){home();chooseClass(next);return}
+  if(next==='admin'){home();adminPanel();return}
+  if(next==='post'&&lastResult&&screen==='result'&&lastResult.owner===member.key){navbar();flushScores();return}
+  home(screen==='board');flushScores();
+  if(next==='tin-32')return open32();
+  if(modes.includes(next))begin(next);
+}
+function chooseClass(next=null){
+  if(!member)return dialogAuth('login',next);
+  if(member.className)return afterSignIn(next);
+  const {ticket,name}=member;
+  popup('Chọn lớp của bạn',`<form class="account-form" id="classForm" novalidate>
+    <p>Tài khoản <b>${txt(name)}</b> cần bổ sung lớp trước khi làm bài.</p>
+    ${classField}<div role="alert" class="warn" id="authWarning"></div>
+    <button id="authSubmit" type="submit" class="btn solid full">Lưu lớp</button>
+    <button class="link full" id="switchAccount" type="button">Đăng xuất</button></form>`);
+  const submit=$('#authSubmit'),select=$('#className'),warn=$('#authWarning');
+  $('#switchAccount').onclick=logOut;
+  select.onchange=()=>{warn.textContent='';submit.textContent='Lưu lớp '+select.value};
+  $('#classForm').onsubmit=async e=>{
+    e.preventDefault();
+    if(submit.disabled)return;
+    const group=classCode(select.value);
+    if(!group){warn.textContent='Vui lòng chọn lớp của bạn.';select.focus();return}
+    submit.disabled=true;
+    try{
+      let data;
+      try{data=await authCall('class',{ticket,className:group})}
+      catch(err){if(err.status!==409)throw err;data=await authCall('me',{ticket})}
+      if(member?.ticket!==ticket)return;
+      setMember({...data,ticket});
+      if(submit.isConnected)modal.close();
+      toast('Lớp đã lưu · '+member.className);
+      afterSignIn(next);
+    }catch(e){
+      if(e.status===401&&member?.ticket===ticket){setMember(null);home();dialogAuth('login',next,name,e.message);return}
+      warn.textContent=e.message;submit.disabled=false;
+    }
   };
 }
+async function logOut(){
+  if(!member)return;
+  const ticket=member.ticket;
+  modal.close();setMember(null);lastResult=null;attempt=null;
+  for(const s of singles){
+    SUBJECTS[s]={name:SUBJECTS[s].name};delete KEYS[s];
+  }
+  home();
+  try{await authCall('logout',{ticket});toast('Đã đăng xuất.')}
+  catch{toast('Đã đăng xuất trên máy. Chưa thể đóng phiên trên máy chủ.')}
+}
+function showProfile(){
+  if(!member)return dialogAuth();
+  if(!member.className)return chooseClass();
+  popup('Tài khoản của bạn',`<div class="login-user cluster">${avatar(member.name)}
+    <div><b>${txt(member.name)}</b><div class="cluster locked">${i('lock',14)}Lớp ${txt(member.className)}${member.admin?' · Quản trị viên':''}</div></div></div>
+    <p>Khi nộp bài, điểm được gửi thẳng lên bảng xếp hạng. Mỗi đề giữ kết quả tốt nhất của bạn.</p>
+    ${member.admin?`<button class="btn full soft open-admin" data-act="admin">${i('users',18)}Quản lý tài khoản</button>`:''}
+    <div class="actions"><button class="btn" id="logOut">Đăng xuất</button>
+    <button class="btn solid" id="toBoard">${i('trophy',18)} Top 10</button></div>`);
+  $('#toBoard').onclick=()=>{modal.close();home(true)};
+  $('#logOut').onclick=logOut;
+}
+function adminPanel(){
+  if(!member)return dialogAuth('login','admin');
+  if(!member.className)return chooseClass('admin');
+  if(modal.open)modal.close();
+  const {ticket,name}=member;
+  if(!member.admin){
+    popup('Quyền quản trị',`<p>Tài khoản <b>${txt(name)}</b> không có quyền quản trị. Hãy đăng nhập bằng tài khoản quản trị để xem danh sách.</p>
+    <div class="actions"><button class="btn" data-act="close">Đóng</button><button class="btn solid" id="switchAdmin">Đổi tài khoản</button></div>`);
+    $('#switchAdmin').onclick=async()=>{await logOut();if(!member)dialogAuth('login','admin')};
+    return;
+  }
+  screen='admin';attempt=null;navbar();main.className='wrap admin';
+  document.title='Quản lý tài khoản · Ôn tập 9';
+  main.innerHTML=`<div class="row heading"><h1>Quản lý tài khoản</h1><button class="link" data-act="home">${i('home',18)} Trang chủ</button></div>
+  <section class="panel directory">
+   <div class="row user-filters">
+    <input type="text" id="findUser" maxlength="48" placeholder="Tìm tên đăng nhập" aria-label="Tìm tên đăng nhập">
+    <select id="findGroup" aria-label="Lọc theo lớp"><option value="">Tất cả các lớp</option>${classOptions}<option value="pending">Chưa chọn lớp</option></select>
+    <button class="btn sm" id="refreshUsers">${i('undo',17)} Làm mới</button>
+   </div>
+   <div id="directoryRows" aria-live="polite"></div>
+  </section>`;
+  const users=$('#directoryRows'),findUser=$('#findUser'),group=$('#findGroup');
+  let sequence=0,timer;
+  async function update(page=0){
+    const req=++sequence;
+    users.setAttribute('aria-busy','true');
+    try{
+      const result=await authCall('users',{ticket,page,search:findUser.value,group:group.value});
+      if(!users.isConnected||sequence!==req||member?.ticket!==ticket)return;
+      const max=Math.max(1,Math.ceil(result.total/25));
+      users.innerHTML=`<div class="row foot-row"><b>${result.total} tài khoản</b><span class="note">Trang ${page+1} / ${max}</span></div>
+        ${result.rows.length?`<div class="table-box"><table class="rank roster"><thead><tr><th>Tên đăng nhập</th><th>Lớp</th><th>Ngày tạo</th></tr></thead>
+         <tbody>${result.rows.map(r=>`<tr><td>${txt(r.name)}</td><td>${txt(r.className||'Chưa chọn')}</td><td>${new Date(+r.created).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Không tìm thấy tài khoản.</p>'}
+        <div class="row foot-row"><button id="previousUsers" class="btn sm" ${page===0?'disabled':''}>Trang trước</button>
+         <button id="nextUsers" class="btn sm" ${page+1>=max?'disabled':''}>Trang sau</button></div>`;
+      $('#previousUsers').onclick=()=>update(page-1);$('#nextUsers').onclick=()=>update(page+1);
+    }catch(err){
+      if(!users.isConnected||sequence!==req)return;
+      if(err.status===401||err.status===403){setMember(null);home();dialogAuth('login','admin',name,err.message);return}
+      users.textContent=err.message;
+    }finally{if(sequence===req)users.removeAttribute('aria-busy')}
+  }
+  findUser.oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>update(),220)};
+  $('#refreshUsers').onclick=group.onchange=()=>update();
+  startPage();update();
+}
 
-
-// Số câu và ký hiệu gốc là khóa chấm bài. Xáo độc lập từng nhóm trong mỗi môn.
 function mix(original,active,previous) {
   const a=[...original], n=a.length;
   if(!active||n<2)return a;
@@ -1299,14 +1391,6 @@ function resultOf(a) {
   const ans=normalized(a), {correct,total,score}=grade(a.s,ans), left=total-Object.keys(ans).length;
   return {correct,total,score,left,wrong:total-left-correct,ans};
 }
-function bestTen(rows) {
-  const best=new Map();
-  for(const r of [...rows].sort((a,b)=>(b.score??b.correct)-(a.score??a.correct)||a.sec-b.sec||a.at-b.at)){
-    const k=nameKey(r.name);
-    if(!best.has(k))best.set(k,r);
-  }
-  return [...best.values()].slice(0,10);
-}
 const pageOf=a=>a.s==='gop'?a.sections[a.current]:a;
 const pagesOf=a=>a.s==='gop'?[a.sections.su,a.sections.dia]:[a];
 function overallProgress(a){
@@ -1317,9 +1401,11 @@ function overallProgress(a){
 }
 function validPage(a,s){
   return a?.s===s && Array.isArray(a.list)&&!!a.answers&&!!a.list[a.pos]&&Array.isArray(a.flags)&&
-    a.list.flatMap(ids).sort().join(',')===Object.keys(keyMap(s)).sort().join(',');
+    a.list.length===META[s][0]+META[s][1]+META[s][2]&&a.list.flatMap(ids).length===META[s][3]&&
+    (!KEYS[s]||a.list.flatMap(ids).sort().join(',')===Object.keys(keyMap(s)).sort().join(','));
 }
 function loadAttempt(s){
+  if(!member?.className)return null;
   const a=get(draftSlot(s));
   if(!a||a.s!==s)return null;
   if(s==='gop')return ['su','dia'].includes(a.current)&&['su','dia'].every(k=>validPage(a.sections?.[k],k))?a:null;
@@ -1327,8 +1413,28 @@ function loadAttempt(s){
 }
 const elapsed=a=>Math.max(0,Math.floor((Date.now()-a.start)/1000));
 function saveDraft(){if(screen==='quiz'&&attempt)put(draftSlot(attempt.s),attempt)}
-function begin(s,force=false) {
+let loadingPaper=0;
+async function begin(s,force=false) {
   if(!modes.includes(s))return;
+  if(!member)return dialogAuth('login',s);
+  if(!member.className)return chooseClass(s);
+  const {ticket,name}=member;
+  const seq=++loadingPaper;
+  const button=main.querySelector('[data-act="start"][data-id="'+s+'"]');
+  if(button){button.disabled=true;button.setAttribute('aria-busy','true')}
+  const loaded=()=>seq===loadingPaper&&member?.ticket===ticket&&!modal.open;
+  try{
+    const {bank,keys}=await authCall('paper',{ticket,subject:s});
+    if(!loaded())return;
+    Object.assign(SUBJECTS,bank);Object.assign(KEYS,keys);
+  }catch(err){
+    if(!loaded())return;
+    if(err.status===401){setMember(null);home();dialogAuth('login',s,name,err.message)}
+    else if(err.status===403){member.className='';chooseClass(s)}
+    else toast(err.message);
+    return;
+  }finally{if(button){button.disabled=false;button.removeAttribute('aria-busy')}}
+
   const old=loadAttempt(s);
   if(old&&!force){
     attempt=old;
@@ -1343,7 +1449,7 @@ function begin(s,force=false) {
     confirmBox('Làm đề mới?','Bài '+label(s)+' đang làm sẽ bị xóa. Điểm những lần đã nộp vẫn được giữ.','Làm đề mới',()=>{put(draftSlot(s),null);begin(s)});
     return;
   }
-  if(member||!API||prefs.guest)newAttempt(s);else dialogAuth('login',s);
+  newAttempt(s);
 }
 function createAttempt(s,p,previous={}) {
   const common={name:cleanName(p.name)||'Khách',start:Date.now()};
@@ -1353,6 +1459,7 @@ function createAttempt(s,p,previous={}) {
   return {...common,...section(s)};
 }
 function newAttempt(s) {
+  if(!member?.className)return begin(s);
   attempt=createAttempt(s,{...prefs,name:profileName()},get('order.'+s,{}));
   attempt.owner=ownerKey();
   rememberLayout(attempt);
@@ -1364,27 +1471,20 @@ function setSub(s) {
 
 
 
-// Bảng điểm cục bộ hoạt động kể cả khi mở tệp trực tiếp, không cần máy chủ.
-function localRows(s){
-  const rows=get('top.'+s,[]);
-  return Array.isArray(rows)?rows:[];
-}
-function saveLocal(s,r) {
-  put('top.'+s,bestTen([...localRows(s),r]));
-}
+
 function boardContent(rows,s) {
   if(!rows.length) return `<div class="empty">${podium}<div><b>Chưa có điểm · ${label(s)}</b>
-    <p class="note">${scope==='local'?'Hoàn thành một bài để ghi tên vào Top 10.':'Nộp bài rồi chọn “Đăng điểm lên Top 10 chung” để cả lớp thấy điểm của bạn.'}</p></div></div>`;
+    <p class="note">Nộp bài để điểm tự động gửi lên Top 10.</p></div></div>`;
   return `<div class="table-box"><table class="rank ${s}">
-    <thead><tr><th>Hạng</th><th>${scope==='class'?'Tài khoản':'Tên'}</th><th class="wide">Số ý đúng</th><th>Thời gian</th><th>Điểm</th></tr></thead>
+    <thead><tr><th>Hạng</th><th>Tài khoản</th><th class="wide">Số ý đúng</th><th>Thời gian</th><th>Điểm</th></tr></thead>
     <tbody>${rows.slice(0,10).map((r,k)=>`<tr class="${member&&member.key===nameKey(r.name)?'me':''}">
       <td><span class="place p${k+1}">${k+1}</span></td>
       <td><div class="cluster name">${avatar(cleanName(r.name))}${txt(cleanName(r.name))}</div></td>
-      <td class="wide">${Number(r.correct)}/${Object.keys(keyMap(s)).length}</td>
+      <td class="wide">${Number(r.correct)}/${META[s][3]}</td>
       <td>${clock(Number(r.sec))}</td><td>${scoreStr(r.score)}</td></tr>`).join('')}</tbody>
     </table></div>
-    <div class="row foot-row"><p class="note">${scope==='class'?'Mỗi tài khoản':'Mỗi tên'} giữ điểm cao nhất. Nếu bằng điểm, ai làm nhanh hơn sẽ xếp trên.</p>
-    ${scope==='local'&&screen==='board'?'<button class="link" data-act="clear">Xóa điểm trên máy</button>':''}</div>`;
+    <div class="row foot-row"><p class="note">Mỗi tài khoản giữ điểm cao nhất. Nếu bằng điểm, ai làm nhanh hơn sẽ xếp trên.</p>
+    </div>`;
 }
 async function callBoard(s,post) {
   const ac=new AbortController(), timeout=setTimeout(()=>ac.abort(),9000);
@@ -1404,15 +1504,12 @@ async function paintBoard(){
   if(!target)return;
   target.innerHTML=`<div class="row board-head"><div class="cluster board-title">${trophy}
     <div><h2>${screen==='board'?'Top 10':'Bảng xếp hạng'}</h2>
-    <p class="note">${screen==='board'?'':'Top 10 · '}${scope==='class'?'<span id="publicState">Công khai · Tự cập nhật</span>':'Trên máy này'}</p></div></div>
+    <p class="note">${screen==='board'?'':'Top 10 · '}<span id="publicState">Công khai · Tự cập nhật</span></p></div></div>
     <div class="tabs" role="group" aria-label="Xếp hạng theo đề">${modes.map(v=>`<button class="${v}" aria-pressed="${v===s}" data-act="subject" data-id="${v}">${label(v)}</button>`).join('')}</div>
     </div>
-    ${API?`<div class="row scopeRow">
-      <div class="tabs" role="group" aria-label="Phạm vi xếp hạng"><button data-act="scope" data-id="class" aria-pressed="${scope==='class'}">Bảng chung</button><button data-act="scope" data-id="local" aria-pressed="${scope==='local'}">Máy này</button></div>
-      ${scope==='class'?`<div class="cluster share-board"><button class="link" data-act="copyTop">${i('share',17)} Sao chép link</button><button class="link" data-act="reload">${i('undo',16)} Làm mới</button></div>`:''}</div>`:''}
+    <div class="row scopeRow"><div class="cluster share-board"><button class="link" data-act="copyTop">${i('share',17)} Sao chép link</button><button class="link" data-act="reload">${i('undo',16)} Làm mới</button></div></div>
     <div class="entries" aria-live="polite"></div>`;
   const box=$('.entries',target);
-  if(scope==='local'){box.innerHTML=boardContent(localRows(s),s);return}
   lastBoardRead=Date.now();
   box.innerHTML='<div class="empty">Đang tải bảng chung…</div>';
   try {
@@ -1420,47 +1517,70 @@ async function paintBoard(){
     if(tag===boardReq){const html=boardContent(rows,s);box.innerHTML=html;box.dataset.loaded=html}
   } catch {
     if(tag===boardReq&&$('#publicState'))$('#publicState').textContent='Chưa thể cập nhật';
-    if(tag===boardReq)box.innerHTML='<div class="empty"><div><b>Chưa kết nối được bảng chung</b><p class="note">Bạn vẫn có thể làm bài và xem điểm đã lưu trên máy này.</p></div><button class="btn sm" data-act="reload">Thử lại</button></div>';
+    if(tag===boardReq)box.innerHTML='<div class="empty"><div><b>Chưa kết nối được bảng chung</b><p class="note">Kiểm tra kết nối mạng rồi tải lại bảng điểm.</p></div><button class="btn sm" data-act="reload">Thử lại</button></div>';
   }
 }
-function sendResult(){
-  const a=lastResult;
-  if(!API||!a||a.sent||!Object.keys(normalized(a)).length)return;
-  if(!member){dialogAuth('login','post',a.owner?a.name:'');return}
-  if(a.owner&&a.owner!==member.key){
-    toast('Bài này thuộc tài khoản '+a.name+'. Hãy đăng nhập đúng tài khoản.');return;
-  }
-  const {name,ticket,key}=member;
-  confirmBox('Đăng điểm lên Top 10 chung?',`<b>${txt(name)} · ${label(a.s)} · ${scoreStr(resultOf(a).score)}/10</b><br><br>
-    Mọi người có thể xem tên tài khoản, điểm, số ý đúng và thời gian làm bài. Máy chủ chấm lại câu trả lời và chỉ lưu kết quả xếp hạng.`,'Đăng điểm',async()=>{
-    const btn=$('#send'),status=$('#postStatus');
-    if(!btn||btn.disabled||member?.ticket!==ticket)return;
-    btn.disabled=true;btn.textContent='Đang đăng điểm…';
-    try{
-      const rows=await callBoard(a.s,{ticket,sec:a.sec,answers:normalized(a)});
-      a.sent=true;a.owner=key;a.name=name;scope='class';
-      const rank=rows.findIndex(row=>nameKey(row.name)===key);
-      if($('#resultName')&&a===lastResult)$('#resultName').textContent=name;
-      status.textContent=rank<0?'Đã gửi điểm. Lần này bạn chưa lọt Top 10.':
-        `${name} đang xếp hạng ${rank+1} trên bảng chung · ${scoreStr(rows[rank].score)}/10 điểm. Mỗi tài khoản giữ lần làm tốt nhất.`;
-      btn.disabled=false;btn.dataset.act='board';btn.textContent='Xem Top 10 chung · '+label(a.s);
-      if($('#board')&&scope==='class')paintBoard();
-      toast(rank<0?'Đã gửi điểm. Bạn chưa vào Top 10.':'Đã cập nhật Top 10 chung.');
-    }catch(err){
-      btn.disabled=false;
-      if(err.status===401&&member?.ticket===ticket){
-        setMember(null);
-        btn.textContent='Đăng nhập để đăng điểm';
-        status.textContent='Phiên đã hết hạn. Đăng nhập lại để tiếp tục.';
-        if(screen==='result'&&a===lastResult){navbar();dialogAuth('login','post',name,'Phiên đã hết hạn. Hãy đăng nhập lại.')}
-        return;
+// Hàng chờ riêng theo tài khoản. Không lưu mật khẩu hay vé đăng nhập trong bài nộp.
+let sending=false;
+const outbox=k=>'waiting.'+k;
+function enqueue(a){
+  const key=outbox(a.owner),queue=get(key,[]);
+  const id=crypto.randomUUID();
+  a.submission=id;
+  queue.push({id,s:a.s,name:a.name,sec:a.sec,answers:normalized(a)});
+  put(key,queue);
+}
+function postMessage(id,message,failed=false){
+  if(screen!=='result'||lastResult?.submission!==id||!$('#postStatus'))return;
+  $('#postStatus').textContent=message;
+  $('#retryPost').hidden=!failed;
+}
+async function flushScores(){
+  if(sending||!member?.className)return;
+  const {ticket,key,name}=member;
+  const slot=outbox(key);
+  sending=true;
+  try{
+    const pending=[...get(slot,[])];
+    for(const item of pending){
+      if(member?.ticket!==ticket)return;
+      const {id,s,sec,answers}=item;
+      if(item.name!==name||!modes.includes(s))continue;
+      postMessage(id,'Đang gửi điểm lên Top 10…');
+      try{
+        const rows=await callBoard(s,{ticket,name,sec,answers});
+        put(slot,get(slot,[]).filter(x=>x.id!==id));
+        if(member?.ticket!==ticket)return;
+        const rank=rows.findIndex(row=>nameKey(row.name)===key);
+        postMessage(id,rank<0?'Đã gửi điểm. Bạn chưa vào Top 10.':
+          `Đã gửi điểm · Hạng ${rank+1} trong Top 10 ${label(s)} · Điểm tốt nhất ${scoreStr(rows[rank].score)}/10.`);
+        if($('#board')&&s===sub)paintBoard();
+      }catch(err){
+        if(member?.ticket!==ticket)return;
+        postMessage(id,err.status?err.message:'Chưa gửi được điểm. Web sẽ tự gửi lại khi có mạng.',true);
+        if(err.status===401){
+          if(screen==='quiz'||modal.open)return;
+          setMember(null);
+          const result=screen==='result';
+          if(result)navbar();else home(screen==='board');
+          dialogAuth('login',result?'post':null,name,'Phiên đã hết hạn. Hãy đăng nhập lại để gửi điểm.');
+          return;
+        }
+        if(err.status===400||err.status===413){
+          put(slot,get(slot,[]).filter(x=>x.id!==id));
+          postMessage(id,err.message);
+        }
       }
-      btn.textContent='Thử đăng lại';
-      status.textContent='Chưa đăng được điểm. Kết quả vẫn được giữ trên máy.';
-      toast(err.status?err.message:'Kiểm tra mạng rồi thử lại nhé.');
     }
-  });
+    if(get(slot,[]).some(q=>!pending.some(row=>q.id===row.id)))setTimeout(flushScores,0);
+  }finally{
+    sending=false;
+    if(member?.ticket&&member.ticket!==ticket)setTimeout(flushScores,0);
+  }
 }
+window.addEventListener('online',flushScores);
+window.addEventListener('focus',flushScores);
+setInterval(()=>{if(!document.hidden&&navigator.onLine)flushScores()},30000);
 async function copyTop(){
   const url=(location.protocol==='file:'?API+'/':location.origin+location.pathname)+'#top-'+sub;
   try{await navigator.clipboard.writeText(url);toast('Đã sao chép link Top 10 · '+label(sub)+'.')}
@@ -1469,12 +1589,12 @@ async function copyTop(){
 // Làm mới âm thầm, không thay đổi tab, vị trí cuộn hay nút đang được chọn.
 let lastBoardRead=0;
 async function refreshShared(){
-  if(document.hidden||!API||scope!=='class'||!$('#board .entries')||Date.now()-lastBoardRead<4000)return;
+  if(document.hidden||!API||!$('#board .entries')||Date.now()-lastBoardRead<4000)return;
   const box=$('#board .entries'),s=sub,tag=boardReq;
   lastBoardRead=Date.now();
   try{
     const rows=await callBoard(s);
-    if(tag!==boardReq||scope!=='class'||!box.isConnected)return;
+    if(tag!==boardReq||!box.isConnected)return;
     const html=boardContent(rows,s);
     if(box.dataset.loaded!==html){box.innerHTML=html;box.dataset.loaded=html}
     const state=$('#publicState');if(state)state.textContent='Công khai · Tự cập nhật';
@@ -1507,19 +1627,19 @@ function imported(){
     if(raw.length>600)throw Error();
     const [s,name,counts,sec]=JSON.parse(decodeURIComponent(raw));
     if(!modes.includes(s)||typeof name!=='string'||cleanName(name)!==name||!name||!Number.isInteger(sec)||sec<0||sec>31536000)throw Error();
-    const total=Object.keys(keyMap(s)).length;
+    const total=META[s][3];
     const values=s==='gop'?counts:[counts],keys=s==='gop'?subjects:[s];
-    if(!Array.isArray(values)||values.length!==keys.length||values.some((v,k)=>!Number.isInteger(v)||v<0||v>Object.keys(keyMap(keys[k])).length))throw Error();
+    if(!Array.isArray(values)||values.length!==keys.length||values.some((v,k)=>!Number.isInteger(v)||v<0||v>META[keys[k]][3]))throw Error();
     const correct=values.reduce((p,n)=>p+n,0);
     const score=s==='gop'?combinedScore(...values):Math.round(correct*1000/total)/100;
-    confirmBox('Kết quả được chia sẻ',`<b>${txt(name)} · ${label(s)}</b><br>${scoreStr(score)}/10 điểm · ${correct}/${total} ý đúng · ${clock(sec)}<br><br>Điểm từ liên kết chưa được xác thực. Bạn có muốn thêm vào Top 10 trên máy này?`,'Thêm điểm',()=>{
-      saveLocal(s,{name,correct,score,sec,at:Date.now()});setSub(s);scope='local';home(true);
-    },'Bỏ qua');
+    popup('Kết quả được chia sẻ',`<p><b>${txt(name)} · ${label(s)}</b><br>${scoreStr(score)}/10 điểm · ${correct}/${total} ý đúng · ${clock(sec)}</p><p>Đây là bản chia sẻ. Chỉ bài nộp trực tiếp mới được tính vào Top 10.</p>`);
   }catch{toast('Liên kết kết quả không hợp lệ.')}
 }
 
 
+
 function passage(item) {
+  if(!item.text&&!item.table)return '';
   const table=item.table;
   const text=table?`<div class="source-table"><table><thead><tr>${table[0].map(e=>`<th>${txt(e)}</th>`).join('')}</tr></thead><tbody>
     ${table.slice(1).map(([year,lines])=>`<tr><td>${txt(year)}</td><td>${lines.map(txt).join('<br>')}</td></tr>`).join('')}
@@ -1551,7 +1671,10 @@ function feedbackText(a,q,id,state){
   const right=state==='right';
   const mark='<span class="verdict-label">'+i(right?'check':'close',18)+(right?'Chính xác!':'Chưa đúng')+'</span>';
   const solution=txt(solutionText(a,q,id));
-  if(q.kind==='tf')return mark+'<span class="solution">Đáp án là <b>“'+solution+'”</b></span>';
+  if(q.kind==='tf'){
+    const why=question(a.s,q).why?.[id.slice(-1)];
+    return mark+'<span class="solution">Đáp án là <b>“'+solution+'”</b>'+(why?' · '+txt(why):'')+'</span>';
+  }
   return mark+'<span class="solution"><b>Đáp án đúng</b> '+solution+'</span>';
 }
 function showFeedback(a,q,id,typing=false){
@@ -1599,7 +1722,7 @@ function inputChoices(a,q) {
   if(q.kind==='tf')return `<h2 class="prompt">${txt(data.title)}</h2>${passage(data)}
     <div class="row subhead"><b>Chọn đúng hoặc sai cho từng ý</b><span id="tfDone-${q.n}" class="note"></span></div>
     ${q.order.map(l=>`<div class="tf-line" id="part-${q.n}-${l}">
-       <p><b>${l}.</b> ${txt(data.items[l])}</p>
+       <p><b>${l}${a.s==='tin'?')':'.'}</b> ${txt(data.items[l])}</p>
        <div class="answer-block tf-pick"><div class="choices" role="group" aria-label="Ý ${l}">${['Đ','S'].map(v=>`<button data-act="pick" class="btn sm" data-id="${q.n+l}" data-val="${v}" aria-pressed="${a.answers[q.n+l]===v}">${v==='Đ'?'Đúng':'Sai'}</button>`).join('')}</div>
        ${feedbackSlot(q.n+l)}</div>
       </div>`).join('')}`;
@@ -1656,11 +1779,12 @@ function renderQuestion(a,q,j){
     </article>`;
 }
 function showPage(restore=false) {
+  if(!member?.className||attempt.owner!==member.key)return home();
   const a=pageOf(attempt), combined=attempt.s==='gop', next=combined&&a.s==='su';
   const switchBtn=`<button class="btn ${next?'solid':''}" data-act="page" data-id="${next?'dia':'su'}">${next?'Sang Địa lí':'Về Lịch sử'}</button>`;
   const submitBtn=`<button class="btn solid" data-act="submit">${combined?'Nộp cả hai môn':'Nộp bài'}</button>`;
   screen='quiz';setSub(attempt.s);
-  document.title=(combined?'Đề gộp · ':'')+label(a.s)+' · Sử Địa 9';
+  document.title=(combined?'Đề gộp · ':'')+label(a.s)+' · Ôn tập 9';
   topBar.className='wrap quizbar '+a.s;
   topBar.innerHTML=`<div class="row quiz-mainbar">
     <div class="cluster"><button class="icon-btn" data-act="leave" aria-label="Thoát và giữ bài đang làm">${i('close',23)}</button><strong>${label(attempt.s)}</strong></div>
@@ -1673,7 +1797,7 @@ function showPage(restore=false) {
     <div class="row page-title"><h1>${combined?'Trang '+(a.s==='su'?'1':'2')+' · ':''}${label(a.s)}</h1>
       <div class="cluster"><span class="note wide">${a.list.length} câu · ${progress(a).total} ý</span>
       <button class="btn sm soft shuffle-btn" data-act="shuffle" title="Xáo riêng môn ${label(a.s)}, giữ bài đang làm">${i('shuffle',18)}Xáo lại</button></div></div>
-    <p class="note instant-hint">${i('check',16)}Xem đáp án ngay khi trả lời. Bạn có thể sửa trước khi nộp.</p>
+    <p class="note instant-hint">${i('check',16)}Trả lời để xem đáp án ngay. Khi nộp, điểm sẽ tự gửi lên Top 10.</p>
     ${a.list.map((q,j)=>renderQuestion(a,q,j)).join('')}
     <div class="page-actions">${combined?switchBtn:''}${next?'':submitBtn}</div></section>
     <aside class="panel" id="palette"></aside>
@@ -1689,7 +1813,7 @@ function showPage(restore=false) {
   if(restore&&a.pos>0)go(a.pos);else startPage();
 }
 function changePage(s,j) {
-  if(!subjects.includes(s))return;
+  if(!singles.includes(s)||(attempt.s==='gop'&&!subjects.includes(s)))return;
   if(attempt.s==='gop' && attempt.current!==s){
     attempt.current=s;
     if(j!==undefined)pageOf(attempt).pos=j;
@@ -1732,31 +1856,23 @@ function goBlank(){
   toast('Đã trả lời đủ các ý.');
 }
 function confirmSubmit(){
-  const a=attempt,r=resultOf(a),p=overallProgress(a);
+  if(screen!=='quiz'||!attempt||!member?.className)return;
+  const a=attempt,r=resultOf(a);
   for(const page of pagesOf(a)){
     const bad=page.list.findIndex(q=>q.kind==='short'&&normalized(page)[q.n]===null);
     if(bad!==-1){
       changePage(page.s,bad);$('#short-'+page.list[bad].n).focus();return;
     }
   }
-  const marked=pagesOf(a).reduce((n,x)=>n+x.flags.length,0);
-  const byPage=pagesOf(a).map(x=>{
-    const pr=progress(x);
-    return `<b>${label(x.s)}</b> · ${pr.done}/${x.list.length} câu (${pr.count}/${pr.total} ý)`;
-  }).join('<br>');
-  const message=`${byPage}<br><br>${a.s==='gop'?`Đã hoàn thành ${p.done}/${p.total} câu. `:''}${r.left?`Còn <b>${r.left} ý trống</b>. Những ý này sẽ không được tính điểm.`:'Bạn đã trả lời đủ các ý.'}${marked?` Có ${marked} câu đã đánh dấu.`:''}`;
-  confirmBox(a.s==='gop'?'Nộp cả hai môn?':'Nộp bài '+label(a.s)+'?',message,'Nộp bài',finish,r.left?'Xem ý trống':'Xem lại',r.left?goBlank:null);
-}
-function finish() {
-  if(screen!=='quiz'||!attempt)return;
-  const a=attempt;
+  if(r.left===r.total){toast('Hãy trả lời ít nhất một ý trước khi nộp.');return}
+  if(a.owner!==member.key){toast('Bạn cần đăng nhập đúng tài khoản.');return}
   a.sec=elapsed(a);a.at=Date.now();
-  const {score,correct}=resultOf(a);
-  saveLocal(a.s,{name:a.name,score,correct,sec:a.sec,at:a.at});
+  enqueue(a);
   put(draftSlot(a.s),null);
-  lastResult=a;attempt=null;onlyMissed=false;setSub(a.s);scope=API?'class':'local';
+  lastResult=a;attempt=null;onlyMissed=false;setSub(a.s);
   if(a.s==='gop')a.current='su';
   results();
+  flushScores();
 }
 let scrollJob=0;
 window.addEventListener('scroll',()=>{
@@ -1796,12 +1912,12 @@ function reviewQuestion(a,q,j) {
       <p class="ok">${i('check',17)} ${choice(key[q.n])}</p>`;
   }else if(q.kind==='tf'){
     const word=v=>v==='Đ'?'Đúng':v==='S'?'Sai':'Bỏ trống';
-    lines=`<details><summary>${txt(b.title)}</summary>${passage(b)}</details>`;
+    lines=!b.table&&!b.text?'<p class="review-prompt">'+txt(b.title)+'</p>':`<details><summary>${txt(b.title)}</summary>${passage(b)}</details>`;
     lines+=q.order.map(l=>{
       const id=q.n+l,correct=ans[id]===key[id];
       if(onlyMissed&&correct)return '';
-      return `<div class="review-part"><p><b>${l}.</b> ${txt(b.items[l])}</p>
-        <div class="cluster">${correct?'':`<span class="no">Bạn chọn · ${word(ans[id])}</span>`}<span class="ok">${i('check',17)} Đáp án · ${word(key[id])}</span></div></div>`;
+      return `<div class="review-part"><p><b>${l}${a.s==='tin'?')':'.'}</b> ${txt(b.items[l])}</p>
+        <div class="cluster">${correct?'':`<span class="no">Bạn chọn · ${word(ans[id])}</span>`}<span class="ok">${i('check',17)} Đáp án · ${word(key[id])}</span></div>${b.why?.[l]?'<div class="calculation">'+txt(b.why[l])+'</div>':''}</div>`;
     }).join('');
   }else {
     lines=`<p class="review-prompt">${txt(b[0])}</p>
@@ -1820,7 +1936,7 @@ function paintReview() {
 function results() {
   screen='result';navbar();
   const a=lastResult,r=resultOf(a);
-  document.title='Kết quả '+(a.s==='gop'?'đề gộp':label(a.s))+' · Sử Địa 9';
+  document.title='Kết quả '+(a.s==='gop'?'đề gộp':label(a.s))+' · Ôn tập 9';
   main.className='wrap results '+a.s;
   main.innerHTML=`<div class="panel result-card">
     <div class="result-body"><div class="score-ring" style="--percent:${r.score*10}%"><div><b>${scoreStr(r.score)}</b><small>/ 10 điểm</small></div></div>
@@ -1835,8 +1951,8 @@ function results() {
       <button class="btn" data-act="board">${i('trophy',19)}Top 10</button>
       <button class="btn" data-act="share">${i('share',18)}Chia sẻ</button>
     </div>
-    ${API&&r.left<r.total?`<button class="btn soft full send-btn" id="send" data-act="send" ${a.sent?'disabled':''}>${i('trophy',19)}${a.sent?'Đã đăng điểm':'Đăng điểm lên Top 10 chung'}</button>`:''}
-    <p class="note" id="postStatus" role="status">${volatile?'Trình duyệt chặn lưu điểm lâu dài.':'Đã lưu kết quả trên máy này.'} ${API&&!a.sent?(r.left===r.total?'Cần trả lời ít nhất một ý để đăng điểm.':'Chỉ công khai khi bạn chọn đăng điểm.'):''}</p>
+    <p class="note" id="postStatus" role="status">Đang gửi điểm lên Top 10…</p>
+    <button type="button" class="link" id="retryPost" data-act="send" hidden>Gửi lại điểm</button>
     </div>
     <div class="row review-head"><h2>Xem lại bài</h2><div class="tabs" id="filter" role="group" aria-label="Lọc câu hỏi"></div></div>
     <div id="review-tabs"></div><div id="review"></div>
@@ -1850,7 +1966,7 @@ document.addEventListener('click',e=>{
   const {act,id}=btn.dataset;
   switch(act){
     case 'home':home();break;
-    case 'board':scope=API?'class':'local';home(true);break;
+    case 'board':home(true);break;
     case 'close':modal.close();break;
     case 'theme':prefs.theme=prefs.theme==='night'?'day':'night';put('prefs',prefs);document.documentElement.dataset.theme=prefs.theme;navbar();break;
     case 'profile':showProfile();break;
@@ -1873,10 +1989,9 @@ document.addEventListener('click',e=>{
     case 'subject':setSub(id);paintBoard();break;
     case 'copyTop':copyTop();break;
     case 'reload':paintBoard();break;
-    case 'scope':if(scope!==id){scope=id;paintBoard()}break;
-    case 'clear':confirmBox('Xóa điểm '+label(sub)+'?','Chỉ xóa bảng điểm của đề này trong trình duyệt hiện tại. Các bài đang làm vẫn được giữ.','Xóa điểm',()=>{put('top.'+sub,[]);paintBoard()});break;
+    case 'admin':adminPanel();break;
     case 'share':shareResult();break;
-    case 'send':sendResult();break;
+    case 'send':flushScores();break;
   }
 });
 document.addEventListener('keydown',e=>{
@@ -1893,34 +2008,51 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(a.pos+(e.key==='ArrowRight'?1:-1))}
 });
 window.addEventListener('pagehide',saveDraft);
+async function open32(){
+  if(!member)return dialogAuth('login','tin-32');
+  if(!member.className)return chooseClass('tin-32');
+  await begin('tin');
+  if(screen!=='quiz'||attempt?.s!=='tin')return;
+  const j=attempt.list.findIndex(q=>q.n===32);
+  go(j);
+}
 function openRoute(){
   const route=location.hash.slice(1);
   if(route==='main'&&main.children.length)return;
   if(modal.open)modal.close();
   saveDraft();
-  if(/^top(?:-(su|dia|gop))?$/.test(route)){
+  if(/^top(?:-(su|dia|tin|gop))?$/.test(route)){
     setSub(route.slice(4)||'su');
-    scope=API?'class':'local';
+    
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     home(true);return;
   }
   home();
+  if(route==='quan-tri'){
+    try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+    adminPanel();return;
+  }
   if(route==='dang-nhap'||route==='dang-ky'){
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     if(member)showProfile();else dialogAuth(route==='dang-ky'?'join':'login');
     return;
   }
+  if(route==='tin-32'){
+    try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+    open32();return;
+  }
   if(modes.includes(route)){
     try{history.replaceState(null,'',location.pathname+location.search)}catch{}
     begin(route);
-  }else imported();
+  }else if(member&&!member.className)chooseClass();else imported();
 }
 async function startup(){
   await restoreAccount();
   window.addEventListener('hashchange',openRoute);
-  openRoute();
+  openRoute();flushScores();
 }
 startup();
+
 
 
 </script>
